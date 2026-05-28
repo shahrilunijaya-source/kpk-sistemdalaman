@@ -50,3 +50,57 @@
 .tier-2 { background: var(--t-2); }
 .tier-3 { background: var(--t-3); }
 .tier-4 { background: var(--t-4); color: var(--c-navy); }
+
+/* Cards */
+.card { background: var(--n-0); border: 1px solid var(--n-200); border-radius: var(--r-md); box-shadow: var(--e-sm); }
+.card-pad { padding: var(--sp-6); }
+.card-head { padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--n-200); display:flex; align-items:center; justify-content:space-between; }
+.card-head h3 { font-size: var(--fs-16); font-weight: 600; color: var(--c-navy); }
+.card-body { padding: var(--sp-6); }
+.card-foot { padding: var(--sp-4) var(--sp-6); border-top: 1px solid var(--n-200); display:flex; justify-content:flex-end; gap: var(--sp-3); }
+
+/* KPI metric card */
+.kpi { display:flex; flex-direction:column; gap: var(--sp-2); padding: var(--sp-6); background: var(--n-0); border:1px solid var(--n-200); border-radius: var(--r-md); }
+.kpi .label { font-size: var(--fs-13); color: var(--n-500); }
+.kpi .value { font-size: var(--fs-28); font-weight: 700; color: var(--c-navy); }
+.kpi .delta { font-size: var(--fs-12); color: var(--s-success); }
+.kpi .delta.neg { color: var(--s-danger); }
+
+/* Tables — PRD §13.4 */
+.table-wrap { background: var(--n-0); border: 1px solid var(--n-200); border-radius: var(--r-md); overflow: hidden; }
+.table { font-size: var(--fs-14); }
+.table thead th { text-align:left; padding: var(--sp-3) var(--sp-4); background: var(--n-50); color: var(--n-700); font-weight: 600; font-size: var(--fs-13); border-bottom: 1px solid var(--n-200); }
+.table tbody td { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--n-100); color: var(--n-900); }
+.table tbody tr:hover { background: var(--n-50); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table .sort { cursor: pointer; }
+.table .sort::after { content: " \2195"; color: var(--n-300); }
+.table-empty { padding: var(--sp-12); text-align: center; color: var(--n-500); }
+.table-foot { display:flex; justify-content:space-between; align-items:center; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--n-100); font-size: var(--fs-13); color: var(--n-500); }
+
+/* Tab strip */
+.tabs { display:flex; gap: var(--sp-1); border-bottom: 1px solid var(--n-200); margin-bottom: var(--sp-6); }
+.tabs button { background: transparent; border: 0; padding: var(--sp-3) var(--sp-4); font-size: var(--fs-14); color: var(--n-500); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button.active { color: var(--c-navy); border-bottom-color: var(--c-orange); font-weight: 600; }
+
+/* Modal — PRD §13.6 */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(10,30,92,0.5); display:none; align-items:center; justify-content:center; z-index: 100; padding: var(--sp-4); }
+.modal-backdrop.open { display: flex; }
+.modal { background: var(--n-0); border-radius: var(--r-lg); box-shadow: var(--e-lg); width: 100%; max-width: 480px; max-height: 90vh; overflow:auto; }
+.modal-md { max-width: 640px; }
+.modal-lg { max-width: 960px; }
+
+/* Toast */
+.toast-wrap { position: fixed; top: var(--sp-6); right: var(--sp-6); display:flex; flex-direction:column; gap: var(--sp-2); z-index: 200; }
+.toast { background: var(--n-0); border-left: 4px solid var(--s-info); border-radius: var(--r-md); box-shadow: var(--e-md); padding: var(--sp-3) var(--sp-4); min-width: 280px; max-width: 360px; font-size: var(--fs-14); }
+.toast.success { border-left-color: var(--s-success); }
+.toast.error   { border-left-color: var(--s-danger); }
+
+/* Banner */
+.banner { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); font-size: var(--fs-13); display:flex; gap: var(--sp-2); align-items:flex-start; }
+.banner-info    { background: var(--c-bluebg);    color: var(--c-navy); }
+.banner-warning { background: var(--c-orangebg);  color: var(--s-warning); }
+.banner-danger  { background: var(--s-danger-bg); color: var(--s-danger); }
+
+/* Avatar */
+.avatar { width:32px; height:32px; border-radius:50%; background: var(--c-bluepale); color: var(--c-navy); display:inline-flex; align-items:center; justify-content:center; font-size: var(--fs-13); font-weight:600; }
