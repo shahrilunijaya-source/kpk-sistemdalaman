@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log Masuk · KPK Sistem Dalaman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="split">
+    <aside class="panel-left">
+      <div>
+        <span class="crest">KPK</span>
+        <h1>Sistem Dalaman Kementerian Perladangan dan Komoditi</h1>
+        <p class="tagline">Platform tunggal untuk pengurusan tempahan kenderaan, pergerakan surat, dan Ahli Lembaga Pengarah.</p>
+        <ul>
+          <li>Aliran kerja kelulusan yang piawai</li>
+          <li>Audit penuh dan rekod arkib 4 tahun</li>
+          <li>Notifikasi serentak melalui e-mel, WhatsApp dan SMS</li>
+        </ul>
+      </div>
+      <footer>&copy; Kerajaan Malaysia &middot; Versi Prototaip</footer>
+    </aside>
+    <section class="panel-right" style="position:relative">
+      <div class="lang-toggle"><button class="active">MS</button><button>EN</button></div>
+      <div class="login-card">
+        <h2>Log Masuk</h2>
+        <div class="sub">Sila masukkan kredensial rasmi anda.</div>
+        <form onsubmit="event.preventDefault(); location.href='mfa.html';">
+          <div class="field">
+            <label>E-mel Rasmi <span class="req">*</span></label>
+            <input class="input" type="email" value="azman@kpk.gov.my" required>
+          </div>
+          <div class="field">
+            <label>Kata Laluan <span class="req">*</span></label>
+            <input class="input" type="password" value="prototaip2026" required>
+          </div>
+          <div class="row">
+            <label><input type="checkbox"> Ingat saya</label>
+            <a href="#">Lupa kata laluan?</a>
+          </div>
+          <button class="btn btn-primary btn-lg" type="submit">Log Masuk</button>
+          <div class="banner banner-info" style="font-size:12px">
+            Akaun dilindungi oleh pengesahan dua faktor (MFA).
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

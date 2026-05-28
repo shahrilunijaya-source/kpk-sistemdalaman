@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengesahan Dua Faktor &middot; KPK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="split">
+    <aside class="panel-left">
+      <div>
+        <span class="crest">KPK</span>
+        <h1>Pengesahan Dua Faktor</h1>
+        <p class="tagline">Lapisan keselamatan tambahan untuk melindungi data dan transaksi rasmi anda.</p>
+      </div>
+      <footer>&copy; Kerajaan Malaysia &middot; Versi Prototaip</footer>
+    </aside>
+    <section class="panel-right">
+      <div class="login-card" style="text-align:center">
+        <h2>Masukkan Kod Pengesahan</h2>
+        <div class="sub">Kami telah menghantar kod 6-digit ke nombor +60 1&bull; &bull;&bull;&bull;&bull;&bull; 23</div>
+        <form onsubmit="event.preventDefault(); location.href='index.html';" style="margin-top:24px">
+          <div class="otp" id="otp">
+            <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+            <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+          </div>
+          <div style="font-size:13px; color:var(--n-500); margin-top:16px">
+            Kod tamat dalam <strong id="cnt" style="color:var(--c-navy)">00:30</strong>
+          </div>
+          <button class="btn btn-primary btn-lg" style="width:100%; margin-top:24px" type="submit">Sahkan</button>
+          <div style="font-size:13px; margin-top:16px">
+            Tidak terima kod? <a href="#">Hantar Semula</a> &middot; <a href="#">Gunakan Kod Pemulihan</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+  <script>
+    const boxes = document.querySelectorAll('#otp input');
+    boxes.forEach((b, i) => {
+      b.addEventListener('input', () => { if (b.value && boxes[i+1]) boxes[i+1].focus(); });
+      b.addEventListener('keydown', e => { if (e.key === 'Backspace' && !b.value && boxes[i-1]) boxes[i-1].focus(); });
+    });
+    let s = 30; const cnt = document.getElementById('cnt');
+    setInterval(() => { if (s>0) s--; const m = String(Math.floor(s/60)).padStart(2,'0'); const ss = String(s%60).padStart(2,'0'); cnt.textContent = `${m}:${ss}`; }, 1000);
+  </script>
+</body>
+</html>

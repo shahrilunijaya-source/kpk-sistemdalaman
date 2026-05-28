@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hab Sistem &middot; KPK Sistem Dalaman</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body style="background:var(--n-50)">
+  <div style="max-width:1200px; margin: 0 auto; padding: 48px 32px;">
+    <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom:48px">
+      <div style="display:flex; align-items:center; gap:12px">
+        <span class="crest" style="width:40px;height:40px;background:var(--c-orange);color:#fff;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:700">KPK</span>
+        <div>
+          <div style="font-size:14px;color:var(--n-500)">Hab Sistem Dalaman</div>
+          <div style="font-size:18px;font-weight:600;color:var(--c-navy)">Kementerian Perladangan dan Komoditi</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px">
+        <span style="font-size:13px;color:var(--n-500)">Azman bin Ibrahim &middot; BPM</span>
+        <div class="avatar">AI</div>
+        <a href="login.html" class="btn btn-ghost btn-sm">Log Keluar</a>
+      </div>
+    </header>
+
+    <div class="card card-pad" style="margin-bottom:32px; background:linear-gradient(135deg,var(--c-bluebg),var(--n-0))">
+      <h2 style="font-size:22px;color:var(--c-navy);font-weight:700">Selamat datang, Azman.</h2>
+      <p style="color:var(--n-500); margin-top:4px">Anda mempunyai <strong style="color:var(--c-orange)">3 tindakan tertangguh</strong> di Sistem Tempahan Kenderaan.</p>
+    </div>
+
+    <h3 style="font-size:14px;font-weight:600;color:var(--n-500);text-transform:uppercase;letter-spacing:.04em;margin-bottom:16px">Sistem Tersedia</h3>
+    <div class="hub-grid">
+      <a class="hub-tile active" href="tk/tk-02-dashboard-pemohon.html" style="text-decoration:none;color:inherit">
+        <div class="icon-box">&#9991;</div>
+        <h3>Sistem Tempahan Kenderaan</h3>
+        <p>Permohonan, kelulusan, dan penugasan tempahan kenderaan rasmi.</p>
+        <div style="font-size:12px;color:var(--c-brightblue);font-weight:600">Buka Sistem &rarr;</div>
+      </a>
+      <div class="hub-tile disabled">
+        <div class="icon-box">&#9993;</div>
+        <h3>Sistem Pergerakan Surat</h3>
+        <p>Pendaftaran, edaran, dan jejak audit surat masuk dan keluar.</p>
+        <div class="stub">Akan Datang</div>
+      </div>
+      <div class="hub-tile disabled">
+        <div class="icon-box">&#9673;</div>
+        <h3>Sistem Ahli Lembaga Pengarah</h3>
+        <p>Pengurusan template jawatan, profil calon, dan kitaran lantikan.</p>
+        <div class="stub">Akan Datang</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:14px;font-weight:600;color:var(--n-500);text-transform:uppercase;letter-spacing:.04em;margin:48px 0 16px">Aktiviti Terkini</h3>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Bila</th><th>Sistem</th><th>Aktiviti</th></tr></thead>
+        <tbody>
+          <tr><td>10 min lalu</td><td>TK</td><td>Tempahan #TK2026-0042 dihantar untuk kelulusan.</td></tr>
+          <tr><td>1 jam lalu</td><td>TK</td><td>Tempahan #TK2026-0041 telah diluluskan.</td></tr>
+          <tr><td>Semalam</td><td>TK</td><td>Tempahan #TK2026-0039 ditandakan Selesai.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
