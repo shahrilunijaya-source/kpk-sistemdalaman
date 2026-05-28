@@ -154,7 +154,7 @@
       <div class="shell">
         <aside class="sidebar">
           <div class="brand">
-            <span class="crest">KPK</span>
+            <img class="crest" src="../assets/jata.svg" alt="Jata Negara">
             <div class="name">${navCfg.brand}<small>Kementerian Perladangan dan Komoditi</small></div>
           </div>
           <nav>
