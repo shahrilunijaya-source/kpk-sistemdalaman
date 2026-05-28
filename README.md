@@ -23,7 +23,7 @@ Open http://localhost:8080/login.html
 - `sources/` — PRD reference
 - `docs/superpowers/` — design specs and implementation plans
 
-## Screens (22 in this pass)
+## Screens (52 total)
 
 | Group | Screen | URL |
 |---|---|---|
@@ -47,6 +47,38 @@ Open http://localhost:8080/login.html
 | TK | Mobile Borang | `/tk/tk-16-mobile-borang.html` |
 | TK | Mobile Dashboard | `/tk/tk-17-mobile-dashboard.html` |
 | TK | Login alias | `/tk/tk-01-login.html` |
+| PS | Dashboard | `/ps/ps-02-dashboard.html` |
+| PS | Daftar Surat Masuk | `/ps/ps-03-daftar-masuk.html` |
+| PS | Daftar Surat Keluar | `/ps/ps-04-daftar-keluar.html` |
+| PS | Inbox Bahagian | `/ps/ps-05-inbox-bahagian.html` |
+| PS | Detail Surat | `/ps/ps-06-detail-surat.html` |
+| PS | Edaran Surat | `/ps/ps-07-edaran-surat.html` |
+| PS | Semakan Duplikasi (demo) | `/ps/ps-08-semakan-duplikasi.html` |
+| PS | Kemaskini Status | `/ps/ps-09-kemaskini-status.html` |
+| PS | Carian Lanjutan | `/ps/ps-10-carian-lanjutan.html` |
+| PS | Audit Trail | `/ps/ps-11-audit-trail.html` |
+| PS | Arkib Rekod | `/ps/ps-12-arkib-rekod.html` |
+| PS | Laporan | `/ps/ps-13-laporan.html` |
+| PS | Pentadbiran | `/ps/ps-14-pentadbiran.html` |
+| PS | Mobile Daftar | `/ps/ps-15-mobile-daftar.html` |
+| PS | Mobile Inbox | `/ps/ps-16-mobile-inbox.html` |
+| PS | Login alias | `/ps/ps-01-login.html` |
+| ALP | Dashboard Penyedia | `/alp/alp-02-dashboard-penyedia.html` |
+| ALP | Dashboard Pelulus | `/alp/alp-03-dashboard-pelulus.html` |
+| ALP | Template Jawatan | `/alp/alp-04-template-jawatan.html` |
+| ALP | Profil Calon | `/alp/alp-05-profil-calon.html` |
+| ALP | Wizard Pencalonan | `/alp/alp-06-wizard-pencalonan.html` |
+| ALP | Kelulusan Inbox | `/alp/alp-07-kelulusan-inbox.html` |
+| ALP | Detail Pencalonan | `/alp/alp-08-detail-pencalonan.html` |
+| ALP | Tempoh Lantikan | `/alp/alp-09-tempoh-lantikan.html` |
+| ALP | Jawatan Kosong | `/alp/alp-10-jawatan-kosong.html` |
+| ALP | Carta Hierarki | `/alp/alp-11-carta-hierarki.html` |
+| ALP | Laporan Pelantikan | `/alp/alp-12-laporan.html` |
+| ALP | Audit Log | `/alp/alp-13-audit-log.html` |
+| ALP | Notifikasi Tamat Tempoh | `/alp/alp-14-notifikasi.html` |
+| ALP | Mobile Profil | `/alp/alp-15-mobile-profil.html` |
+| ALP | Mobile Inbox | `/alp/alp-16-mobile-inbox.html` |
+| ALP | Login alias | `/alp/alp-01-login.html` |
 
 ## Pre-flight
 

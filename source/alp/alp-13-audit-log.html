@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Log &middot; ALP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="alp-13" data-role="alp_pelulus" data-title="Audit Log Sistem" data-sub="SOC klausa 21 &middot; semua tindakan direkod">
+  <div data-page-action style="display:flex;gap:8px">
+    <button class="btn btn-ghost">Eksport CSV</button>
+    <button class="btn btn-secondary">Eksport PDF</button>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+    <div style="flex:1;min-width:240px"><input class="input" placeholder="Cari pengguna, tindakan, ID..."></div>
+    <select class="select" style="flex:0 0 180px"><option>Semua Tindakan</option><option>Cipta Pencalonan</option><option>Lulus</option><option>Tolak</option><option>Kemaskini Profil</option><option>Eksport</option></select>
+    <input class="input" type="date" style="flex:0 0 160px" value="2026-05-01">
+    <input class="input" type="date" style="flex:0 0 160px" value="2026-05-28">
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Bila</th><th>Pengguna</th><th>Tindakan</th><th>Objek</th><th>IP</th></tr></thead>
+      <tbody>
+        <tr><td>2026-05-28 14:22:15</td><td>Datuk Norizan binti Hassan</td><td><span class="chip chip-diluluskan"><span class="dot"></span>Luluskan</span></td><td>PNC2026-016 (Dr. Kavitha &rarr; MARDI)</td><td>10.20.7.05</td></tr>
+        <tr><td>2026-05-28 11:48:32</td><td>Roslan bin Hashim</td><td><span class="chip chip-baharu"><span class="dot"></span>Sahkan</span></td><td>PNC2026-018</td><td>10.20.5.14</td></tr>
+        <tr><td>2026-05-28 10:32:45</td><td>Mohd Faridz bin Yusoff</td><td><span class="chip chip-baharu"><span class="dot"></span>Hantar Pencalonan</span></td><td>PNC2026-018 baharu</td><td>10.20.5.42</td></tr>
+        <tr><td>2026-05-28 09:15:08</td><td>Mohd Faridz bin Yusoff</td><td><span class="chip chip-menunggu"><span class="dot"></span>Kemaskini Profil</span></td><td>Calon C001 (Tan Sri Ahmad)</td><td>10.20.5.42</td></tr>
+        <tr><td>2026-05-27 16:55:21</td><td>Datuk Norizan binti Hassan</td><td><span class="chip chip-ditolak"><span class="dot"></span>Tolak</span></td><td>PNC2026-010 &middot; Sebab: kelayakan</td><td>10.20.7.05</td></tr>
+        <tr><td>2026-05-27 14:30:00</td><td>Sistem</td><td><span class="chip chip-menunggu"><span class="dot"></span>Notifikasi 30 Hari</span></td><td>PNC2026-013 (LGM Pengerusi)</td><td>-</td></tr>
+        <tr><td>2026-05-26 09:48:12</td><td>Sistem</td><td><span class="chip chip-kritikal"><span class="dot"></span>Notifikasi 5 Hari (SOC 41)</span></td><td>PNC2026-014 (RISDA P. Urusan)</td><td>-</td></tr>
+        <tr><td>2026-05-25 11:20:30</td><td>Datin Mariam binti Sallehuddin</td><td><span class="chip chip-diluluskan"><span class="dot"></span>Eksport Log</span></td><td>Audit log April 2026</td><td>10.20.3.05</td></tr>
+        <tr><td>2026-05-22 14:10:55</td><td>Encik Roslan bin Hashim</td><td><span class="chip chip-ditolak"><span class="dot"></span>Pulangkan</span></td><td>PNC2026-015 (Penyedia: tambah dokumen)</td><td>10.20.5.14</td></tr>
+        <tr><td>2026-05-21 13:42:08</td><td>Sistem</td><td><span class="chip chip-draf"><span class="dot"></span>Tamat Tempoh</span></td><td>PNC2026-012 &rarr; status: Tamat</td><td>-</td></tr>
+      </tbody>
+    </table>
+    <div class="table-foot"><span>10 daripada 1,247 log dalam julat dipilih</span><span>&lsaquo; 1 2 3 ... 125 &rsaquo;</span></div>
+  </div>
+</body>
+</html>

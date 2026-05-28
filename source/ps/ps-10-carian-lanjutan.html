@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carian Lanjutan &middot; PS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="ps-10" data-role="ps_pengguna" data-title="Carian Lanjutan" data-sub="Cari merentas semua rekod surat sejak 2022">
+
+  <div class="card card-pad" style="margin-bottom:16px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+      <div class="field"><label>Kata Kunci</label><input class="input" placeholder="rujukan, perkara, ID..."></div>
+      <div class="field"><label>Tarikh Dari</label><input class="input" type="date" value="2024-01-01"></div>
+      <div class="field"><label>Tarikh Hingga</label><input class="input" type="date" value="2026-12-31"></div>
+      <div class="field"><label>Jenis Surat</label>
+        <select class="select"><option>Semua</option><option>Surat Rasmi</option><option>Memo Dalaman</option><option>Pekeliling Perkhidmatan</option><option>Notis Mesyuarat</option><option>Surat Persaraan</option></select>
+      </div>
+      <div class="field"><label>Status</label>
+        <select class="select"><option>Semua</option><option>Didaftar</option><option>Diedar</option><option>Diterima</option><option>Dalam Tindakan</option><option>Memerlukan Susulan</option><option>Selesai</option><option>Diarkib</option></select>
+      </div>
+      <div class="field"><label>Pengirim</label>
+        <select class="select"><option>Semua</option><option>Jabatan Perdana Menteri</option><option>Kementerian Kewangan</option><option>LHDN</option><option>MARDI</option><option>FELDA</option><option>MPOB</option></select>
+      </div>
+      <div class="field"><label>Bahagian</label>
+        <select class="select"><option>Semua</option><option>BPM</option><option>BKPP</option><option>PSM</option><option>Sektor Komoditi</option><option>Sektor Perladangan</option></select>
+      </div>
+      <div class="field"><label>Prioriti</label>
+        <select class="select"><option>Semua</option><option>Tinggi</option><option>Sederhana</option><option>Rendah</option></select>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button class="btn btn-ghost">Set Semula</button>
+      <button class="btn btn-secondary">Simpan Carian</button>
+      <button class="btn btn-primary">Cari</button>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <div style="font-size:13px;color:var(--n-500)">Menjumpai <strong>8</strong> rekod memadan</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost btn-sm">Eksport CSV</button>
+      <button class="btn btn-ghost btn-sm">Eksport PDF</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table" id="tbl"></table>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('tbl').innerHTML = `
+        <thead><tr><th>ID</th><th>Tarikh</th><th>Rujukan</th><th>Pengirim</th><th>Perkara</th><th>Jenis</th><th>Status</th></tr></thead>
+        <tbody>${window.DATA.surat.map(s => {
+          const [cls, lbl] = window.DATA.chipForSurat(s.status);
+          return `<tr>
+            <td><strong>${s.id}</strong></td>
+            <td>${s.tarikh}</td>
+            <td>${s.rujukan}</td>
+            <td>${s.pengirim}</td>
+            <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.perkara}</td>
+            <td>${s.jenis}</td>
+            <td><span class="chip ${cls}"><span class="dot"></span>${lbl}</span></td>
+          </tr>`;
+        }).join('')}</tbody>`;
+    });
+  </script>
+</body>
+</html>

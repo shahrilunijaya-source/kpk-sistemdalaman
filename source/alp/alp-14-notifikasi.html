@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifikasi Peringatan Tamat Tempoh &middot; ALP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="alp-14" data-role="alp_penyedia" data-title="Notifikasi Peringatan Tamat Tempoh" data-sub="Matriks notifikasi mengikut SOC klausa 41">
+
+  <div class="banner banner-warning" style="margin-bottom:16px">
+    <strong>SOC Klausa 41 (Kritikal):</strong> Sistem mesti menghantar amaran tamat tempoh pada 30 hari, 5 hari, dan tarikh tamat. Notifikasi 5 hari adalah eskalasi kritikal melalui Email + WhatsApp + In-system kepada semua pelulus dan penyelia.
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>Matriks Notifikasi</h3><button class="btn btn-secondary btn-sm">Simpan Perubahan</button></div>
+    <div class="table-wrap" style="border:0;border-radius:0">
+      <table class="table" style="font-size:13px">
+        <thead>
+          <tr>
+            <th style="width:280px">Acara</th>
+            <th style="text-align:center">In-system</th>
+            <th style="text-align:center">E-mel</th>
+            <th style="text-align:center">WhatsApp</th>
+            <th style="text-align:center">SMS</th>
+            <th>Penerima</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pencalonan dihantar</strong></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox"></td><td style="text-align:center"><input type="checkbox"></td><td style="text-align:center"><input type="checkbox"></td><td>Pengesah</td></tr>
+          <tr><td><strong>Pencalonan disahkan</strong></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox"></td><td style="text-align:center"><input type="checkbox"></td><td style="text-align:center"><input type="checkbox"></td><td>Pelulus</td></tr>
+          <tr><td><strong>Pencalonan diluluskan</strong></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox"></td><td style="text-align:center"><input type="checkbox"></td><td>Penyedia + Calon</td></tr>
+          <tr><td><strong>Pencalonan ditolak / dipulangkan</strong></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox"></td><td style="text-align:center"><input type="checkbox"></td><td>Penyedia</td></tr>
+          <tr style="background:var(--c-orangebg)"><td><strong>30 hari sebelum tamat</strong> <span class="chip chip-menunggu" style="margin-left:6px">SOC 41</span></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox"></td><td style="text-align:center"><input type="checkbox"></td><td>Penyedia + Pengurus</td></tr>
+          <tr style="background:var(--c-orangebg)"><td><strong>5 hari sebelum tamat</strong> <span class="chip chip-kritikal" style="margin-left:6px">SOC 41 Kritikal</span></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox"></td><td>Penyedia + Pengurus + Pelulus</td></tr>
+          <tr style="background:var(--s-danger-bg)"><td><strong>Tarikh tamat tercapai</strong> <span class="chip chip-kritikal" style="margin-left:6px">SOC 41 Kritikal</span></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox" checked></td><td>Penyedia + Pengurus + Pelulus + VIP</td></tr>
+          <tr><td><strong>Jawatan kosong dibuka</strong></td><td style="text-align:center"><input type="checkbox" checked></td><td style="text-align:center"><input type="checkbox"></td><td style="text-align:center"><input type="checkbox"></td><td style="text-align:center"><input type="checkbox"></td><td>Semua Penyedia bahagian berkaitan</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card card-pad">
+      <h3 style="font-size:14px;font-weight:600;color:var(--c-navy);margin-bottom:12px">Templat Mesej (5 Hari Kritikal)</h3>
+      <textarea class="textarea" style="font-family:Menlo,monospace;font-size:13px">[ALP-KPK] AMARAN KRITIKAL: Lantikan {jawatan} di {agensi} untuk {calon} akan tamat dalam 5 hari pada {tarikh_tamat}. Sila mulakan proses pencalonan baharu segera.
+
+Pautan: https://alp.kpk.gov.my/lantikan/{id}
+Hubungi PSM: 03-8888 0123</textarea>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:14px;font-weight:600;color:var(--c-navy);margin-bottom:12px">Audit Notifikasi (7 hari)</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px">
+        <li><strong>26 Mei:</strong> 12 notifikasi 30-hari dihantar</li>
+        <li><strong>26 Mei:</strong> 1 notifikasi 5-hari dihantar (PNC2026-014)</li>
+        <li><strong>23 Mei:</strong> 2 notifikasi pencalonan diluluskan</li>
+        <li><strong>22 Mei:</strong> 1 notifikasi tamat tempoh (PNC2026-012)</li>
+        <li><strong>22 Mei:</strong> 8 notifikasi jawatan kosong dibuka</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

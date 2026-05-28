@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Template Jawatan &middot; ALP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="alp-04" data-role="alp_penyedia" data-title="Pengurusan Template Jawatan" data-sub="Konfigurasi jawatan rasmi untuk semua agensi">
+  <button class="btn btn-primary" data-page-action onclick="window.__openModal('tpl')">+ Tambah Template</button>
+
+  <div style="display:flex;gap:12px;margin-bottom:16px">
+    <input class="input" style="flex:1" placeholder="Cari jawatan, agensi, akta...">
+    <select class="select" style="flex:0 0 200px"><option>Semua Agensi</option><option>LGM</option><option>MPOB</option><option>FELDA</option><option>LPP</option><option>RISDA</option><option>MARDI</option></select>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table" id="tpl-tbl"></table>
+    <div class="table-foot"><span>24 template aktif</span><span>&lsaquo; 1 2 &rsaquo;</span></div>
+  </div>
+
+  <div class="modal-backdrop" id="tpl">
+    <div class="modal modal-md">
+      <div class="card-head"><h3>Tambah Template Jawatan</h3></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label>Agensi <span class="req">*</span></label>
+          <select class="select"><option>LGM</option><option>MPOB</option><option>FELDA</option><option>LPP</option><option>RISDA</option><option>MARDI</option></select>
+        </div>
+        <div class="field"><label>Jawatan <span class="req">*</span></label>
+          <select class="select"><option>Pengerusi</option><option>Timbalan Pengerusi</option><option>Ahli Lembaga</option><option>Pengarah Urusan</option></select>
+        </div>
+        <div class="field" style="grid-column:1/-1"><label>Akta <span class="req">*</span></label>
+          <select class="select"><option>Akta Lembaga Getah Malaysia 1996</option><option>Akta Lembaga Minyak Sawit Malaysia 1998</option></select>
+        </div>
+        <div class="field"><label>Seksyen</label><input class="input" placeholder="cth: Seksyen 5(2)(a)"></div>
+        <div class="field"><label>Tempoh Lalai (tahun)</label><input class="input" type="number" value="3"></div>
+        <div class="field" style="grid-column:1/-1"><label>Keterangan</label><textarea class="textarea" placeholder="Skop tugas, kuasa, kelayakan asas..."></textarea></div>
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-ghost" onclick="window.__closeModal('tpl')">Batal</button>
+        <button class="btn btn-primary" onclick="window.__closeModal('tpl'); window.__toast('Template jawatan baharu disimpan.')">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const rows = [];
+      window.DATA.agensi.forEach(a => {
+        window.DATA.jawatan.slice(0, 4).forEach(j => rows.push({ agensi: a.kod, agensiNama: a.nama, akta: a.akta, jawatan: j, tempoh: '3 tahun' }));
+      });
+      document.getElementById('tpl-tbl').innerHTML = `
+        <thead><tr><th>Agensi</th><th>Jawatan</th><th>Akta</th><th>Tempoh Lalai</th><th></th></tr></thead>
+        <tbody>${rows.slice(0,12).map(r => `<tr>
+          <td><strong>${r.agensi}</strong><br><span style="font-size:12px;color:var(--n-500)">${r.agensiNama}</span></td>
+          <td>${r.jawatan}</td>
+          <td style="font-size:13px;color:var(--n-700)">${r.akta}</td>
+          <td>${r.tempoh}</td>
+          <td><a href="#">Edit</a></td>
+        </tr>`).join('')}</tbody>`;
+    });
+  </script>
+</body>
+</html>

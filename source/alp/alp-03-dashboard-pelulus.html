@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Pelulus &middot; ALP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="alp-03" data-role="alp_pelulus" data-title="Dashboard Pelulus" data-sub="Operasi kelulusan pencalonan ALP ministry-wide">
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px">
+    <div class="kpi"><div class="label">Menunggu Kelulusan</div><div class="value" style="color:var(--c-brightblue)">8</div><div class="delta neg">2 melebihi SLA 5 hari</div></div>
+    <div class="kpi"><div class="label">Diluluskan Bulan Ini</div><div class="value">12</div><div class="delta">+3 vs April</div></div>
+    <div class="kpi"><div class="label">Ditolak Bulan Ini</div><div class="value">2</div><div class="delta">Rate 14%</div></div>
+    <div class="kpi"><div class="label">Tempoh Hampir Tamat</div><div class="value" style="color:var(--c-orange)">4</div><div class="delta neg">1 dalam 5 hari</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:24px">
+    <div class="card">
+      <div class="card-head"><h3>Kelulusan Terkini</h3><a href="alp-07-kelulusan-inbox.html" style="font-size:13px">Buka Inbox &rarr;</a></div>
+      <div id="inbox" style="display:flex;flex-direction:column"></div>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:16px;font-weight:600;color:var(--c-navy);margin-bottom:16px">Pencalonan Mengikut Agensi (6 bulan)</h3>
+      <svg viewBox="0 0 320 180" style="width:100%;height:auto">
+        <g font-family="Inter" font-size="10" fill="#64748b">
+          <line x1="20" y1="160" x2="320" y2="160" stroke="#cbd5e1"/>
+          <g><rect x="35" y="80" width="30" height="80" fill="#0a1e5c"/><text x="50" y="175" text-anchor="middle">LGM</text><text x="50" y="75" text-anchor="middle" fill="#0a1e5c">12</text></g>
+          <g><rect x="80" y="50" width="30" height="110" fill="#1e4fd6"/><text x="95" y="175" text-anchor="middle">MPOB</text><text x="95" y="45" text-anchor="middle" fill="#0a1e5c">18</text></g>
+          <g><rect x="125" y="90" width="30" height="70" fill="#0a1e5c"/><text x="140" y="175" text-anchor="middle">FELDA</text><text x="140" y="85" text-anchor="middle" fill="#0a1e5c">10</text></g>
+          <g><rect x="170" y="105" width="30" height="55" fill="#1e4fd6"/><text x="185" y="175" text-anchor="middle">LPP</text><text x="185" y="100" text-anchor="middle" fill="#0a1e5c">7</text></g>
+          <g><rect x="215" y="115" width="30" height="45" fill="#0a1e5c"/><text x="230" y="175" text-anchor="middle">RISDA</text><text x="230" y="110" text-anchor="middle" fill="#0a1e5c">6</text></g>
+          <g><rect x="260" y="95" width="30" height="65" fill="#1e4fd6"/><text x="275" y="175" text-anchor="middle">MARDI</text><text x="275" y="90" text-anchor="middle" fill="#0a1e5c">9</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = window.DATA.pencalonan.filter(p => p.status === 'menunggu_kelulusan').slice(0,4);
+      document.getElementById('inbox').innerHTML = items.map((p,i) => `
+        <a href="alp-08-detail-pencalonan.html" style="display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--n-100);text-decoration:none;color:inherit;${i===0?'background:var(--c-bluebg)':''}">
+          <div class="avatar">${p.calon.split(' ').filter(s=>s.length>2).slice(0,2).map(s=>s[0]).join('')}</div>
+          <div style="flex:1">
+            <div style="font-size:13px;color:var(--n-500)">${p.id} &middot; ${p.agensi}</div>
+            <div style="font-weight:600;color:var(--c-navy)">${p.calon}</div>
+            <div style="font-size:13px;color:var(--n-700)">${p.jawatan} &middot; tempoh ${p.tempoh}</div>
+          </div>
+          <span style="font-size:12px;color:var(--n-500)">Mula ${p.mula}</span>
+        </a>`).join('');
+    });
+  </script>
+</body>
+</html>

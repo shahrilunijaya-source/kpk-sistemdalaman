@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pentadbiran Sistem &middot; PS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="ps-14" data-role="ps_pengurus" data-title="Pentadbiran Sistem" data-sub="Konfigurasi jenis surat, bahagian, polisi retensi">
+
+  <div class="tabs" data-tab-group>
+    <button data-tab="jenis" class="active">Jenis Surat</button>
+    <button data-tab="bahagian">Bahagian &amp; Peranan</button>
+    <button data-tab="retensi">Polisi Retensi</button>
+    <button data-tab="integrasi">Integrasi AD/LDAP</button>
+  </div>
+
+  <div data-tab-panel="jenis">
+    <div class="card">
+      <div class="card-head"><h3>Jenis Surat Tersedia</h3><button class="btn btn-primary btn-sm">+ Tambah Jenis</button></div>
+      <div class="table-wrap" style="border:0;border-radius:0">
+        <table class="table">
+          <thead><tr><th>Nama</th><th>Kod</th><th>Polisi Retensi (tahun)</th><th>Aktif</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Surat Rasmi</strong></td><td>SR</td><td>10</td><td><input type="checkbox" checked></td><td><a href="#">Edit</a></td></tr>
+            <tr><td><strong>Memo Dalaman</strong></td><td>MD</td><td>5</td><td><input type="checkbox" checked></td><td><a href="#">Edit</a></td></tr>
+            <tr><td><strong>Pekeliling Perkhidmatan</strong></td><td>PP</td><td>15</td><td><input type="checkbox" checked></td><td><a href="#">Edit</a></td></tr>
+            <tr><td><strong>Notis Mesyuarat</strong></td><td>NM</td><td>3</td><td><input type="checkbox" checked></td><td><a href="#">Edit</a></td></tr>
+            <tr><td><strong>Surat Persaraan</strong></td><td>SP</td><td>30</td><td><input type="checkbox" checked></td><td><a href="#">Edit</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div data-tab-panel="bahagian" style="display:none">
+    <div class="card">
+      <div class="card-head"><h3>Bahagian</h3></div>
+      <div class="table-wrap" style="border:0;border-radius:0">
+        <table class="table">
+          <thead><tr><th>Bahagian</th><th>Ketua</th><th>Bilangan Pengguna</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>BPM</td><td>Datuk Ahmad bin Rahman</td><td>12</td><td><a href="#">Konfig</a></td></tr>
+            <tr><td>BKPP</td><td>Datin Nor Hayati binti Mokhtar</td><td>8</td><td><a href="#">Konfig</a></td></tr>
+            <tr><td>PSM</td><td>Encik Ramli bin Hashim</td><td>10</td><td><a href="#">Konfig</a></td></tr>
+            <tr><td>Sektor Komoditi</td><td>Dato Tay Kim Lai</td><td>15</td><td><a href="#">Konfig</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div data-tab-panel="retensi" style="display:none">
+    <div class="card card-pad">
+      <h3 style="margin-bottom:16px">Polisi Retensi Lalai</h3>
+      <div class="banner banner-info" style="margin-bottom:16px">Audit trail dikekalkan untuk minimum 2 tahun (semasa + sebelum). Rekod surat dikekalkan minimum 4 tahun dalam storan sejuk (SOC klausa 18).</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="field"><label>Tempoh aktif (tahun)</label><input class="input" type="number" value="4"></div>
+        <div class="field"><label>Tempoh arkib (tahun)</label><input class="input" type="number" value="6"></div>
+        <div class="field"><label>Auto-arkib bermula bulan</label><input class="input" type="number" value="48"></div>
+        <div class="field"><label>Notifikasi sebelum arkib (hari)</label><input class="input" type="number" value="30"></div>
+      </div>
+    </div>
+  </div>
+
+  <div data-tab-panel="integrasi" style="display:none">
+    <div class="card card-pad">
+      <h3 style="margin-bottom:16px">Integrasi Direktori Aktif (AD/LDAP)</h3>
+      <div class="banner banner-info" style="margin-bottom:16px">Pengguna disinkronkan secara automatik setiap 6 jam dari KPK AD.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="field"><label>Server</label><input class="input" value="ad.kpk.gov.my" readonly></div>
+        <div class="field"><label>Bind DN</label><input class="input" value="CN=kpk-svc-pergerakan,OU=Service Accounts,DC=kpk,DC=gov,DC=my" readonly></div>
+        <div class="field"><label>Status sync terakhir</label><input class="input" value="28 Mei 2026, 06:00:00 (Berjaya)" readonly></div>
+        <div class="field"><label>Pengguna sync</label><input class="input" value="247 pengguna aktif" readonly></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+        <button class="btn btn-secondary">Uji Sambungan</button>
+        <button class="btn btn-primary">Sync Sekarang</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

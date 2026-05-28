@@ -35,9 +35,19 @@
           <div class="field">
             <label>E-mel Rasmi <span class="req">*</span></label>
             <select class="select" id="persona" required>
-              <option value="pemohon">azman@kpk.gov.my &middot; Pemohon (BPM)</option>
-              <option value="pengurus">mariam@kpk.gov.my &middot; Pengurus Sistem (BPM)</option>
-              <option value="pemandu">halim@kpk.gov.my &middot; Pemandu (BPM)</option>
+              <optgroup label="Sistem Tempahan Kenderaan">
+                <option value="pemohon">azman@kpk.gov.my &middot; Pemohon (BPM)</option>
+                <option value="pengurus">mariam@kpk.gov.my &middot; Pengurus Sistem (BPM)</option>
+                <option value="pemandu">halim@kpk.gov.my &middot; Pemandu (BPM)</option>
+              </optgroup>
+              <optgroup label="Sistem Pergerakan Surat">
+                <option value="ps_pengguna">roslan@kpk.gov.my &middot; Setiausaha Pejabat (BPM)</option>
+                <option value="ps_pengurus">siti@kpk.gov.my &middot; Pegawai Arkib &amp; Rekod (BPM)</option>
+              </optgroup>
+              <optgroup label="Sistem Ahli Lembaga Pengarah">
+                <option value="alp_penyedia">faridz@kpk.gov.my &middot; Penyedia (Sektor Komoditi)</option>
+                <option value="alp_pelulus">norizan@kpk.gov.my &middot; Pelulus (KSU)</option>
+              </optgroup>
             </select>
             <span class="help">Pilih akaun demo untuk meneruskan.</span>
           </div>

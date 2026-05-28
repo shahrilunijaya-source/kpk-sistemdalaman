@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inbox Bahagian &middot; PS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="ps-05" data-role="ps_pengguna" data-title="Inbox Bahagian" data-sub="Surat untuk tindakan Bahagian Pengurusan Maklumat">
+  <a class="btn btn-primary" href="ps-03-daftar-masuk.html" data-page-action>+ Daftar Surat Masuk</a>
+
+  <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+    <div style="flex:1;min-width:240px"><input class="input" placeholder="Cari rujukan, pengirim, perkara..."></div>
+    <input class="input" type="date" style="flex:0 0 160px" value="2026-05-01">
+    <input class="input" type="date" style="flex:0 0 160px" value="2026-06-30">
+    <select class="select" style="flex:0 0 160px"><option>Semua Prioriti</option><option>Tinggi</option><option>Sederhana</option><option>Rendah</option></select>
+  </div>
+
+  <div class="tabs" data-tab-group>
+    <button data-tab="all" class="active">Semua (8)</button>
+    <button data-tab="unread">Belum Dibaca (3)</button>
+    <button data-tab="action">Dalam Tindakan (2)</button>
+    <button data-tab="late">Tertangguh (1)</button>
+    <button data-tab="done">Selesai (2)</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table" id="tbl"></table>
+    <div class="table-foot"><span>8 daripada 8 rekod</span><span>&lsaquo; 1 &rsaquo;</span></div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('tbl').innerHTML = `
+        <thead><tr><th class="sort">ID</th><th class="sort">Tarikh</th><th>Rujukan</th><th>Pengirim</th><th>Perkara</th><th>Prioriti</th><th>Status</th><th></th></tr></thead>
+        <tbody>${window.DATA.surat.map(s => {
+          const [cls, lbl] = window.DATA.chipForSurat(s.status);
+          const pri = s.prioriti === 'Tinggi' ? 'chip-ditolak' : s.prioriti === 'Sederhana' ? 'chip-menunggu' : 'chip-draf';
+          return `<tr>
+            <td><strong>${s.id}</strong></td>
+            <td>${s.tarikh}</td>
+            <td>${s.rujukan}</td>
+            <td>${s.pengirim}</td>
+            <td style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.perkara}</td>
+            <td><span class="chip ${pri}"><span class="dot"></span>${s.prioriti}</span></td>
+            <td><span class="chip ${cls}"><span class="dot"></span>${lbl}</span></td>
+            <td><a href="ps-06-detail-surat.html">Buka</a></td>
+          </tr>`;
+        }).join('')}</tbody>`;
+    });
+  </script>
+</body>
+</html>

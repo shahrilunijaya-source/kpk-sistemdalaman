@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senarai Jawatan Kosong &middot; ALP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="alp-10" data-role="alp_penyedia" data-title="Senarai Jawatan Kosong" data-sub="3 jawatan menunggu pencalonan">
+
+  <div style="display:flex;gap:12px;margin-bottom:16px">
+    <input class="input" style="flex:1" placeholder="Cari jawatan, agensi...">
+    <select class="select" style="flex:0 0 200px"><option>Semua Agensi</option><option>LGM</option><option>MPOB</option><option>FELDA</option><option>LPP</option><option>RISDA</option><option>MARDI</option></select>
+    <select class="select" style="flex:0 0 200px"><option>Semua Keutamaan</option><option>Segera (kurang 30 hari)</option><option>Sederhana</option><option>Akan Datang</option></select>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+    <div class="card card-pad" style="border-left:4px solid var(--c-orange);display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--c-orange);text-transform:uppercase;letter-spacing:.04em">Segera</div>
+          <h3 style="font-size:18px;color:var(--c-navy);margin-top:4px">Ahli Lembaga</h3>
+          <div style="font-size:14px;color:var(--n-700)">Lembaga Minyak Sawit Malaysia (MPOB)</div>
+        </div>
+        <div class="avatar" style="width:48px;height:48px;font-size:14px;background:var(--c-orange);color:#fff">M</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">
+        <div><div style="color:var(--n-500)">Tarikh Kosong</div><div style="font-weight:500">Segera</div></div>
+        <div><div style="color:var(--n-500)">Tempoh</div><div style="font-weight:500">3 tahun</div></div>
+        <div><div style="color:var(--n-500)">Akta</div><div style="font-weight:500">Akta MPOB 1998</div></div>
+        <div><div style="color:var(--n-500)">Sebab</div><div style="font-weight:500">Tamat tempoh</div></div>
+      </div>
+      <a class="btn btn-primary" href="alp-06-wizard-pencalonan.html" style="margin-top:auto">Mulakan Pencalonan</a>
+    </div>
+
+    <div class="card card-pad" style="border-left:4px solid var(--c-orange);display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--c-orange);text-transform:uppercase;letter-spacing:.04em">Segera (5 hari)</div>
+          <h3 style="font-size:18px;color:var(--c-navy);margin-top:4px">Pengarah Urusan</h3>
+          <div style="font-size:14px;color:var(--n-700)">Pihak Berkuasa Kemajuan Pekebun Kecil Perusahaan Getah (RISDA)</div>
+        </div>
+        <div class="avatar" style="width:48px;height:48px;font-size:14px;background:var(--c-orange);color:#fff">R</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">
+        <div><div style="color:var(--n-500)">Tarikh Kosong</div><div style="font-weight:500">3 Jun 2026</div></div>
+        <div><div style="color:var(--n-500)">Tempoh</div><div style="font-weight:500">2 tahun</div></div>
+        <div><div style="color:var(--n-500)">Akta</div><div style="font-weight:500">Akta RISDA 1972</div></div>
+        <div><div style="color:var(--n-500)">Sebab</div><div style="font-weight:500">Persaraan</div></div>
+      </div>
+      <a class="btn btn-primary" href="alp-06-wizard-pencalonan.html" style="margin-top:auto">Mulakan Pencalonan</a>
+    </div>
+
+    <div class="card card-pad" style="border-left:4px solid var(--c-brightblue);display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--c-brightblue);text-transform:uppercase;letter-spacing:.04em">Akan Datang</div>
+          <h3 style="font-size:18px;color:var(--c-navy);margin-top:4px">Pengerusi</h3>
+          <div style="font-size:14px;color:var(--n-700)">Lembaga Getah Malaysia (LGM)</div>
+        </div>
+        <div class="avatar" style="width:48px;height:48px;font-size:14px;background:var(--c-brightblue);color:#fff">L</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">
+        <div><div style="color:var(--n-500)">Tarikh Kosong</div><div style="font-weight:500">28 Jun 2026</div></div>
+        <div><div style="color:var(--n-500)">Tempoh</div><div style="font-weight:500">3 tahun</div></div>
+        <div><div style="color:var(--n-500)">Akta</div><div style="font-weight:500">Akta LGM 1996</div></div>
+        <div><div style="color:var(--n-500)">Sebab</div><div style="font-weight:500">Tamat tempoh PNC2026-013</div></div>
+      </div>
+      <a class="btn btn-primary" href="alp-06-wizard-pencalonan.html" style="margin-top:auto">Mulakan Pencalonan</a>
+    </div>
+  </div>
+</body>
+</html>

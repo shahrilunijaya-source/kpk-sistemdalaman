@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan Pelantikan &middot; ALP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="alp-12" data-role="alp_pelulus" data-title="Laporan Pelantikan" data-sub="Tempoh: Januari &ndash; Mei 2026">
+  <div data-page-action style="display:flex;gap:8px">
+    <button class="btn btn-ghost">Eksport CSV</button>
+    <button class="btn btn-secondary">Cetak PDF</button>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+    <select class="select" style="width:200px"><option>2026 Setakat Ini</option><option>2025</option><option>2024</option></select>
+    <select class="select" style="width:200px"><option>Semua Agensi</option><option>LGM</option><option>MPOB</option><option>FELDA</option></select>
+    <select class="select" style="width:200px"><option>Semua Jawatan</option><option>Pengerusi</option><option>Ahli Lembaga</option></select>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px">
+    <div class="kpi"><div class="label">Jumlah Pelantikan</div><div class="value">62</div><div class="delta">+18% YoY</div></div>
+    <div class="kpi"><div class="label">Kelulusan Rate</div><div class="value">86%</div><div class="delta">+2 mata</div></div>
+    <div class="kpi"><div class="label">Masa Purata Kelulusan</div><div class="value">7.2 hari</div><div class="delta">SLA 10 hari</div></div>
+    <div class="kpi"><div class="label">Lantikan Hampir Tamat</div><div class="value" style="color:var(--c-orange)">14</div><div class="delta neg">9 perlu tindakan</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card card-pad">
+      <h3 style="font-size:16px;font-weight:600;color:var(--c-navy);margin-bottom:16px">Pelantikan per Agensi</h3>
+      <svg viewBox="0 0 320 180" style="width:100%;height:auto">
+        <g font-family="Inter" font-size="10" fill="#64748b">
+          <text x="0" y="14">LGM</text><rect x="80" y="4" width="120" height="14" fill="#0a1e5c"/><text x="206" y="14" fill="#0a1e5c">12</text>
+          <text x="0" y="34">MPOB</text><rect x="80" y="24" width="180" height="14" fill="#1e4fd6"/><text x="266" y="34" fill="#0a1e5c">18</text>
+          <text x="0" y="54">FELDA</text><rect x="80" y="44" width="100" height="14" fill="#0a1e5c"/><text x="186" y="54" fill="#0a1e5c">10</text>
+          <text x="0" y="74">LPP</text><rect x="80" y="64" width="70" height="14" fill="#1e4fd6"/><text x="156" y="74" fill="#0a1e5c">7</text>
+          <text x="0" y="94">RISDA</text><rect x="80" y="84" width="60" height="14" fill="#0a1e5c"/><text x="146" y="94" fill="#0a1e5c">6</text>
+          <text x="0" y="114">MARDI</text><rect x="80" y="104" width="90" height="14" fill="#1e4fd6"/><text x="176" y="114" fill="#0a1e5c">9</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:16px;font-weight:600;color:var(--c-navy);margin-bottom:16px">Status Lantikan Aktif</h3>
+      <svg viewBox="0 0 320 180" style="width:100%;height:auto">
+        <g transform="translate(160,90)">
+          <circle r="70" fill="#e8efff"/>
+          <path d="M0,-70 A70,70 0 0,1 49.5,-49.5 L0,0 Z" fill="#15803d"/>
+          <path d="M49.5,-49.5 A70,70 0 0,1 49.5,49.5 L0,0 Z" fill="#1e4fd6"/>
+          <path d="M49.5,49.5 A70,70 0 0,1 -49.5,49.5 L0,0 Z" fill="#b45309"/>
+          <path d="M-49.5,49.5 A70,70 0 0,1 -70,0 L0,0 Z" fill="#ff6b1a"/>
+        </g>
+        <g font-family="Inter" font-size="10" fill="#0a1e5c">
+          <text x="0" y="172">Aktif 48 &middot; Baharu 12 &middot; Hampir Tamat 9 &middot; Kritikal 5</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:16px;font-weight:600;color:var(--c-navy);margin-bottom:16px">Masa Kelulusan (hari)</h3>
+      <svg viewBox="0 0 320 180" style="width:100%;height:auto">
+        <g font-family="Inter" font-size="10" fill="#64748b">
+          <line x1="20" y1="160" x2="320" y2="160" stroke="#cbd5e1"/>
+          <line x1="20" y1="60" x2="320" y2="60" stroke="#fee2e2" stroke-dasharray="4 2"/>
+          <text x="284" y="56" font-size="9" fill="#b91c1c">SLA 10</text>
+          <g transform="translate(40,0)"><rect x="0" y="100" width="20" height="60" fill="#1e4fd6"/><text x="10" y="175" text-anchor="middle">Jan</text></g>
+          <g transform="translate(85,0)"><rect x="0" y="90" width="20" height="70" fill="#1e4fd6"/><text x="10" y="175" text-anchor="middle">Feb</text></g>
+          <g transform="translate(130,0)"><rect x="0" y="80" width="20" height="80" fill="#1e4fd6"/><text x="10" y="175" text-anchor="middle">Mac</text></g>
+          <g transform="translate(175,0)"><rect x="0" y="95" width="20" height="65" fill="#1e4fd6"/><text x="10" y="175" text-anchor="middle">Apr</text></g>
+          <g transform="translate(220,0)"><rect x="0" y="100" width="20" height="60" fill="#1e4fd6"/><text x="10" y="175" text-anchor="middle">Mei</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:16px;font-weight:600;color:var(--c-navy);margin-bottom:16px">Calon Tertinggi (banyak pelantikan)</h3>
+      <ol style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px">
+        <li style="display:flex;justify-content:space-between"><span>1. Tan Sri Dr. Ahmad bin Daud</span><strong>3</strong></li>
+        <li style="display:flex;justify-content:space-between"><span>2. Datuk Seri Norizan binti Hassan</span><strong>3</strong></li>
+        <li style="display:flex;justify-content:space-between"><span>3. Dato Lim Beng Hock</span><strong>2</strong></li>
+        <li style="display:flex;justify-content:space-between"><span>4. Dr. Kavitha a/p Krishnan</span><strong>2</strong></li>
+        <li style="display:flex;justify-content:space-between"><span>5. En. Mohd Faridz bin Yusoff</span><strong>2</strong></li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>

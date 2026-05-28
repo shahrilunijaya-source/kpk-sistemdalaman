@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semakan Duplikasi &middot; PS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="ps-03" data-role="ps_pengguna" data-title="Daftar Surat Masuk" data-sub="Semakan duplikasi automatik dipaparkan">
+  <div class="banner banner-info">Modal di tengah skrin menunjukkan reka bentuk Semakan Duplikasi (PS-08) yang dipicu apabila no. rujukan sudah wujud.</div>
+  <script>
+    window.addEventListener('load', () => setTimeout(() => window.__openModal('dup'), 100));
+  </script>
+
+  <div class="modal-backdrop" id="dup">
+    <div class="modal modal-md">
+      <div class="card-head"><h3>Rekod hampir sama dijumpai</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+        <p style="font-size:14px;color:var(--n-700)">Rujukan <strong>JPM/100-2/3 Jld.2 (12)</strong> sudah didaftarkan pada 22 Mei 2026 oleh Bahagian yang sama.</p>
+        <div class="card card-pad" style="padding:16px;border-color:var(--c-bluepale);background:var(--c-bluebg);display:grid;grid-template-columns:auto 1fr;gap:12px">
+          <div style="width:48px;height:48px;background:var(--c-navy);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center">JPM</div>
+          <div>
+            <div style="font-size:13px;color:var(--n-500)">SM2026-0225</div>
+            <div style="font-weight:600;color:var(--c-navy);font-size:15px">JPM/10-1/7 (15)</div>
+            <div style="font-size:13px;color:var(--n-700);margin-top:2px">Jemputan mesyuarat penyelarasan dasar komoditi</div>
+            <div style="font-size:12px;color:var(--n-500);margin-top:4px">22 Mei 2026 &middot; Jabatan Perdana Menteri &middot; Selesai</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--n-500)">Sistem semakan menggunakan padanan rujukan + tarikh + agensi pengirim untuk mengelak rekod berulang.</div>
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-ghost" onclick="location.href='ps-03-daftar-masuk.html'">Batal</button>
+        <a class="btn btn-secondary" href="ps-06-detail-surat.html">Gunakan rekod sedia ada</a>
+        <a class="btn btn-primary" href="ps-07-edaran-surat.html">Teruskan sebagai rekod baharu</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

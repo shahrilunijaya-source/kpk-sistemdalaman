@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard &middot; Sistem Pergerakan Surat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="ps-02" data-role="ps_pengguna" data-title="Dashboard" data-sub="Ringkasan pergerakan surat hari ini">
+  <a class="btn btn-primary" href="ps-03-daftar-masuk.html" data-page-action>+ Daftar Surat Masuk</a>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:32px">
+    <div class="kpi"><div class="label">Surat Masuk Hari Ini</div><div class="value">12</div><div class="delta">+3 berbanding semalam</div></div>
+    <div class="kpi"><div class="label">Menunggu Tindakan</div><div class="value">8</div><div class="delta neg">2 tertangguh > 3 hari</div></div>
+    <div class="kpi"><div class="label">Surat Keluar Minggu Ini</div><div class="value">18</div><div class="delta">Purata 22</div></div>
+    <div class="kpi"><div class="label">Memerlukan Susulan</div><div class="value">3</div><div class="delta neg">Tindakan kritikal</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>Surat Masuk Terkini</h3><a href="ps-05-inbox-bahagian.html" style="font-size:13px">Lihat Inbox Bahagian &rarr;</a></div>
+    <div class="table-wrap" style="border:0;border-radius:0">
+      <table class="table" id="recent"></table>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const recent = window.DATA.surat.slice(0, 5);
+      document.getElementById('recent').innerHTML = `
+        <thead><tr><th>ID</th><th>Rujukan</th><th>Pengirim</th><th>Perkara</th><th>Status</th><th></th></tr></thead>
+        <tbody>${recent.map(s => {
+          const [cls, lbl] = window.DATA.chipForSurat(s.status);
+          return `<tr>
+            <td><strong>${s.id}</strong></td>
+            <td>${s.rujukan}</td>
+            <td>${s.pengirim}</td>
+            <td style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.perkara}</td>
+            <td><span class="chip ${cls}"><span class="dot"></span>${lbl}</span></td>
+            <td><a href="ps-06-detail-surat.html">Lihat</a></td>
+          </tr>`;
+        }).join('')}</tbody>`;
+    });
+  </script>
+</body>
+</html>

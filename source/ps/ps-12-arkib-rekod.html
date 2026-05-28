@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arkib Rekod &middot; PS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="ps-12" data-role="ps_pengguna" data-title="Arkib Rekod" data-sub="Storan sejuk &middot; rekod 4 tahun ke atas (baca sahaja)">
+
+  <div class="banner banner-warning" style="margin-bottom:16px">Mod baca sahaja. Sebarang permintaan untuk mengeluarkan rekod dari arkib memerlukan kelulusan Pegawai Arkib &amp; Rekod.</div>
+
+  <div style="display:flex;gap:16px;margin-bottom:16px;font-size:13px;color:var(--n-700)">
+    <span><span class="tier tier-1">4-5 tahun</span></span>
+    <span><span class="tier tier-2">5-7 tahun</span></span>
+    <span><span class="tier tier-3">7-10 tahun</span></span>
+    <span><span class="tier tier-4">10+ tahun</span></span>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-bottom:16px">
+    <input class="input" style="flex:1" placeholder="Cari rujukan, perkara, tahun...">
+    <select class="select" style="flex:0 0 180px"><option>Semua Tahun</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>Sebelum 2019</option></select>
+    <select class="select" style="flex:0 0 180px"><option>Semua Bahagian</option><option>BPM</option><option>BKPP</option><option>PSM</option></select>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>ID</th><th>Rujukan</th><th>Perkara</th><th>Pengirim</th><th>Tarikh</th><th>Tier Arkib</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><strong>SM2022-1180</strong></td><td>JPM/100-1/4 (8)</td><td>Maklumat dasar sawit 2022</td><td>JPM</td><td>2022-05-12</td><td><span class="tier tier-1">4 tahun</span></td><td><a href="#">Lihat</a></td></tr>
+        <tr><td><strong>SM2022-0985</strong></td><td>MOF/SUL/30-2/1</td><td>Pengesahan peruntukan 2022</td><td>MOF</td><td>2022-03-08</td><td><span class="tier tier-1">4 tahun</span></td><td><a href="#">Lihat</a></td></tr>
+        <tr><td><strong>SM2021-2210</strong></td><td>MARDI/PEN/15-1/3</td><td>Laporan penyelidikan padi 2021</td><td>MARDI</td><td>2021-08-21</td><td><span class="tier tier-2">5 tahun</span></td><td><a href="#">Lihat</a></td></tr>
+        <tr><td><strong>SM2020-1450</strong></td><td>FELDA/PEN/22-2/4</td><td>Program peneroka muda 2020</td><td>FELDA</td><td>2020-11-04</td><td><span class="tier tier-2">6 tahun</span></td><td><a href="#">Lihat</a></td></tr>
+        <tr><td><strong>SM2019-0876</strong></td><td>MPOB/REG/40-1/2</td><td>Pengilang berlesen 2019</td><td>MPOB</td><td>2019-04-18</td><td><span class="tier tier-3">7 tahun</span></td><td><a href="#">Lihat</a></td></tr>
+        <tr><td><strong>SM2017-0312</strong></td><td>RISDA/PEN/10-2/8</td><td>Pekebun kecil getah 2017</td><td>RISDA</td><td>2017-06-30</td><td><span class="tier tier-3">9 tahun</span></td><td><a href="#">Lihat</a></td></tr>
+        <tr><td><strong>SM2015-0098</strong></td><td>LGM/PEN/05-1/1</td><td>Statistik getah 2015</td><td>LGM</td><td>2015-01-15</td><td><span class="tier tier-4">11 tahun</span></td><td><a href="#">Lihat</a></td></tr>
+      </tbody>
+    </table>
+    <div class="table-foot"><span>7 daripada 14,253 rekod arkib</span><span>&lsaquo; 1 ... 2,036 &rsaquo;</span></div>
+  </div>
+</body>
+</html>

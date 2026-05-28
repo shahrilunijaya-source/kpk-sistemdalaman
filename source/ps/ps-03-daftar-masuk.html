@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Surat Masuk &middot; PS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="ps-03" data-role="ps_pengguna" data-title="Daftar Surat Masuk" data-sub="Rekod surat baharu daripada pihak luar">
+
+  <form onsubmit="event.preventDefault(); window.__openModal('dup');" style="max-width:880px">
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>1. Maklumat Surat</h3></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="field"><label>No. Rujukan Pengirim <span class="req">*</span></label><input class="input" value="JPM/100-2/3 Jld.2 (12)" required></div>
+        <div class="field"><label>Tarikh Surat <span class="req">*</span></label><input class="input" type="date" value="2026-05-28" required></div>
+        <div class="field"><label>Tarikh Terima <span class="req">*</span></label><input class="input" type="date" value="2026-05-28" required></div>
+        <div class="field"><label>Bilangan Muka Surat</label><input class="input" type="number" value="3"></div>
+        <div class="field" style="grid-column:1/-1"><label>Perkara <span class="req">*</span></label><input class="input" value="Permohonan maklumat statistik pengeluaran sawit suku tahun pertama" required></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>2. Pengirim Luaran</h3></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="field"><label>Agensi Pengirim <span class="req">*</span></label>
+          <select class="select"><option>Jabatan Perdana Menteri</option><option>Kementerian Kewangan</option><option>Lembaga Hasil Dalam Negeri</option><option>MARDI</option><option>FELDA</option><option>MPOB</option></select>
+        </div>
+        <div class="field"><label>Pegawai Hubung</label><input class="input" value="En. Ahmad Faiz"></div>
+        <div class="field" style="grid-column:1/-1"><label>Alamat</label><input class="input" value="Aras 5, Bangunan Perdana Putra, Putrajaya"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>3. Klasifikasi</h3></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="field"><label>Jenis Surat <span class="req">*</span></label>
+          <select class="select"><option>Surat Rasmi</option><option>Memo Dalaman</option><option>Pekeliling Perkhidmatan</option><option>Notis Mesyuarat</option><option>Surat Persaraan</option></select>
+        </div>
+        <div class="field"><label>Prioriti <span class="req">*</span></label>
+          <select class="select"><option>Tinggi</option><option>Sederhana</option><option>Rendah</option></select>
+        </div>
+        <div class="field"><label>Tahap Keselamatan</label>
+          <select class="select"><option>Terhad</option><option>Sulit</option><option>Rahsia</option><option>Terbuka</option></select>
+        </div>
+        <div class="field"><label>Bahagian Bertanggungjawab</label>
+          <select class="select"><option>Sektor Komoditi</option><option>BPM</option><option>BKPP</option><option>PSM</option><option>Sektor Perladangan</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>4. Lampiran</h3></div>
+      <div class="card-body">
+        <div class="field"><label>Imbas Surat (PDF)</label><input class="input" type="file"></div>
+      </div>
+    </div>
+
+    <div style="position:sticky;bottom:0;background:var(--n-50);border-top:1px solid var(--n-200);padding:16px 0;margin-top:24px;display:flex;justify-content:flex-end;gap:12px">
+      <button type="button" class="btn btn-ghost">Batal</button>
+      <button type="button" class="btn btn-secondary">Simpan Draf</button>
+      <button type="submit" class="btn btn-primary">Daftar Surat</button>
+    </div>
+  </form>
+
+  <div class="modal-backdrop" id="dup">
+    <div class="modal modal-md">
+      <div class="card-head"><h3>Rekod hampir sama dijumpai</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+        <p style="font-size:14px;color:var(--n-700)">Rujukan <strong>JPM/100-2/3 Jld.2 (12)</strong> sudah didaftarkan pada 22 Mei 2026.</p>
+        <div class="card card-pad" style="padding:12px;border-color:var(--c-bluepale);background:var(--c-bluebg)">
+          <div style="font-size:13px;color:var(--n-500)">SM2026-0225</div>
+          <div style="font-weight:600;color:var(--c-navy)">JPM/10-1/7 (15)</div>
+          <div style="font-size:13px">Jemputan mesyuarat penyelarasan dasar komoditi</div>
+          <div style="font-size:12px;color:var(--n-500);margin-top:4px">22 Mei 2026 &middot; Jabatan Perdana Menteri</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-ghost" onclick="window.__closeModal('dup')">Batal</button>
+        <a class="btn btn-secondary" href="ps-06-detail-surat.html">Gunakan rekod sedia ada</a>
+        <a class="btn btn-primary" href="ps-07-edaran-surat.html">Teruskan sebagai rekod baharu</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

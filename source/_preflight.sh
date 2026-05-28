@@ -22,6 +22,8 @@ echo "OK"
 
 echo "Counting screens..."
 echo "  shared: $(ls login.html mfa.html index.html 2>/dev/null | wc -l) / 3"
-echo "  tk: $(ls tk/tk-*.html | wc -l) / 17"
+echo "  tk:  $(ls tk/tk-*.html | wc -l) / 17"
+echo "  ps:  $(ls ps/ps-*.html | wc -l) / 16"
+echo "  alp: $(ls alp/alp-*.html | wc -l) / 16"
 
 echo "All pre-flight checks passed."

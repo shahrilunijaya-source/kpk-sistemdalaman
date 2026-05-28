@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelulusan Inbox &middot; ALP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="alp-07" data-role="alp_pelulus" data-title="Kelulusan Inbox" data-sub="8 pencalonan menunggu tindakan anda">
+  <div data-page-action style="display:flex;gap:8px">
+    <button class="btn btn-ghost">Pilih Semua</button>
+    <button class="btn btn-primary">Lulus Pukal</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:380px 1fr;gap:16px;height:calc(100vh - 200px)">
+    <div class="card" style="overflow-y:auto">
+      <div class="card-head"><h3>8 Pencalonan</h3></div>
+      <div id="list" style="display:flex;flex-direction:column"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>PNC2026-018 &middot; MPOB Pengerusi</h3><span class="chip chip-menunggu"><span class="dot"></span>Menunggu Kelulusan</span></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px">
+        <div><div style="color:var(--n-500);font-size:13px">Calon</div><div style="font-weight:600;color:var(--c-navy);font-size:16px">Tan Sri Dr. Ahmad bin Daud</div></div>
+        <div><div style="color:var(--n-500);font-size:13px">Umur</div><div style="font-weight:500">65 tahun</div></div>
+        <div><div style="color:var(--n-500);font-size:13px">Agensi</div><div style="font-weight:500">Lembaga Minyak Sawit Malaysia (MPOB)</div></div>
+        <div><div style="color:var(--n-500);font-size:13px">Jawatan</div><div style="font-weight:500">Pengerusi</div></div>
+        <div><div style="color:var(--n-500);font-size:13px">Akta</div><div style="font-weight:500">Akta MPOB 1998, Sek 5(2)(a)</div></div>
+        <div><div style="color:var(--n-500);font-size:13px">Tempoh</div><div style="font-weight:500">3 tahun (1 Jul 2026 - 30 Jun 2029)</div></div>
+        <div style="grid-column:1/-1"><div style="color:var(--n-500);font-size:13px">Disahkan oleh</div><div style="font-weight:500">Encik Roslan bin Hashim (Pengesah, Sektor Komoditi) &middot; 27 Mei 2026, 10:32</div></div>
+        <div style="grid-column:1/-1"><div style="color:var(--n-500);font-size:13px">Justifikasi</div><div>30 tahun pengalaman komoditi, bekas Pengerusi LGM 2018-2023, PhD Cambridge.</div></div>
+        <div style="grid-column:1/-1"><div class="banner banner-info">Tiada konflik kepentingan dikesan. Profil calon lengkap.</div></div>
+      </div>
+      <div class="card-foot">
+        <a class="btn btn-ghost" href="alp-08-detail-pencalonan.html">Lihat Penuh</a>
+        <button class="btn btn-secondary" onclick="window.__openModal('return')">Pulangkan</button>
+        <button class="btn btn-danger" onclick="window.__openModal('reject')">Tolak</button>
+        <button class="btn btn-primary" onclick="window.__toast('PNC2026-018 telah diluluskan.')">Luluskan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="reject">
+    <div class="modal modal-md">
+      <div class="card-head"><h3>Tolak Pencalonan</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label>Sebab Penolakan <span class="req">*</span></label>
+          <select class="select"><option>Konflik kepentingan</option><option>Kelayakan tidak memenuhi</option><option>Umur melebihi had</option><option>Lain-lain</option></select>
+        </div>
+        <div class="field"><label>Catatan</label><textarea class="textarea"></textarea></div>
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-ghost" onclick="window.__closeModal('reject')">Batal</button>
+        <button class="btn btn-danger" onclick="window.__closeModal('reject'); window.__toast('PNC2026-018 telah ditolak.','error')">Sahkan Tolak</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="return">
+    <div class="modal modal-md">
+      <div class="card-head"><h3>Pulangkan ke Penyedia</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label>Maklum Balas / Tambah Maklumat</label><textarea class="textarea" placeholder="Nyatakan apa yang perlu ditambah baik..."></textarea></div>
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-ghost" onclick="window.__closeModal('return')">Batal</button>
+        <button class="btn btn-secondary" onclick="window.__closeModal('return'); window.__toast('PNC2026-018 dipulangkan ke Penyedia.')">Pulangkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = window.DATA.pencalonan.filter(p => p.status === 'menunggu_kelulusan').slice(0,8);
+      const more = window.DATA.pencalonan.filter(p => p.status === 'menunggu_pengesahan').slice(0,3);
+      const all = items.concat(more);
+      document.getElementById('list').innerHTML = all.map((p,i) => `
+        <label style="display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--n-100);${i===0?'background:var(--c-bluebg)':''}">
+          <input type="checkbox" ${i===0?'checked':''}>
+          <div class="avatar" style="flex:none">${p.calon.split(' ').filter(s=>s.length>2).slice(0,2).map(s=>s[0]).join('')}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;color:var(--n-500)">${p.id} &middot; ${p.agensi}</div>
+            <div style="font-weight:600;color:var(--c-navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.calon}</div>
+            <div style="font-size:12px;color:var(--n-700)">${p.jawatan} &middot; ${p.tempoh}</div>
+          </div>
+        </label>`).join('');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edaran Surat &middot; PS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="ps-05" data-role="ps_pengguna" data-title="Edaran Surat" data-sub="SM2026-0231 &middot; pilih bahagian penerima dan peranan">
+  <div data-page-action style="display:flex;gap:8px">
+    <button class="btn btn-ghost">Batal</button>
+    <button class="btn btn-primary" onclick="window.__toast('Surat diedar ke 3 bahagian.'); setTimeout(()=>location.href='ps-06-detail-surat.html',900)">Hantar Edaran</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card">
+      <div class="card-head"><h3>Pilih Bahagian Penerima</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:8px">
+        <label style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--n-200);border-radius:6px"><input type="checkbox" checked> <strong>Sektor Komoditi</strong></label>
+        <label style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--n-200);border-radius:6px"><input type="checkbox" checked> <strong>BPM</strong></label>
+        <label style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--n-200);border-radius:6px"><input type="checkbox" checked> <strong>Sektor Perladangan</strong></label>
+        <label style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--n-200);border-radius:6px"><input type="checkbox"> <strong>BKPP</strong></label>
+        <label style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--n-200);border-radius:6px"><input type="checkbox"> <strong>PSM</strong></label>
+        <label style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--n-200);border-radius:6px"><input type="checkbox"> <strong>Unit Komunikasi Korporat</strong></label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Tetapan Edaran</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label>Bahagian Utama (Untuk Tindakan)</label>
+          <select class="select"><option>Sektor Komoditi</option><option>BPM</option><option>Sektor Perladangan</option></select>
+        </div>
+        <div class="field"><label>Lain-lain (Untuk Makluman)</label><input class="input" value="BPM, Sektor Perladangan" readonly></div>
+        <div class="field"><label>Tarikh Tindakan Diperlukan</label><input class="input" type="date" value="2026-06-04"></div>
+        <div class="field"><label>Catatan Pengedar</label><textarea class="textarea">Sila berikan maklum balas terperinci sebelum 4 Jun 2026.</textarea></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

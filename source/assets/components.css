@@ -42,6 +42,8 @@
 .chip-selesai   { background: var(--c-bluebg);   color: var(--c-navy); }
 .chip-ditolak   { background: var(--s-danger-bg); color: var(--s-danger); }
 .chip-dibatalkan{ background: var(--s-danger-bg); color: var(--s-danger); }
+.chip-kritikal  { background: var(--c-orange); color: var(--n-0); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .75; } }
 .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
 /* Tier chip (vehicle class) */

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Penyedia &middot; ALP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="alp-02" data-role="alp_penyedia" data-title="Dashboard Penyedia" data-sub="Ringkasan pencalonan dan lantikan untuk Sektor Komoditi">
+  <a class="btn btn-primary" href="alp-06-wizard-pencalonan.html" data-page-action>+ Mulakan Pencalonan</a>
+
+  <div class="card card-pad" style="background:linear-gradient(135deg,var(--c-orange),#e55a10);color:#fff;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85">Amaran Kritikal &middot; SOC Klausa 41</div>
+      <h2 style="font-size:22px;margin-top:4px">1 lantikan tamat dalam 5 hari, 1 lagi dalam 30 hari</h2>
+      <div style="margin-top:4px;opacity:.85;font-size:14px">Tindakan pencalonan baharu mesti dimulakan segera.</div>
+    </div>
+    <a href="alp-09-tempoh-lantikan.html" class="btn" style="background:#fff;color:var(--c-orange);font-weight:600">Lihat Tempoh Lantikan &rarr;</a>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px">
+    <div class="kpi"><div class="label">Draf Saya</div><div class="value">2</div><div class="delta neg">Tindakan diperlukan</div></div>
+    <div class="kpi"><div class="label">Menunggu Pengesahan</div><div class="value">3</div><div class="delta">Bersama Pengesah</div></div>
+    <div class="kpi"><div class="label">Diluluskan Bulan Ini</div><div class="value">5</div><div class="delta">+2 berbanding April</div></div>
+    <div class="kpi"><div class="label">Jawatan Kosong</div><div class="value">3</div><div class="delta neg">Memerlukan tindakan</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:24px">
+    <div class="card">
+      <div class="card-head"><h3>Pencalonan Terkini</h3><a href="alp-09-tempoh-lantikan.html" style="font-size:13px">Tempoh Lantikan &rarr;</a></div>
+      <div class="table-wrap" style="border:0;border-radius:0">
+        <table class="table" id="recent"></table>
+      </div>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:16px;font-weight:600;color:var(--c-navy);margin-bottom:16px">Senarai Jawatan Kosong</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a href="alp-06-wizard-pencalonan.html" class="card card-pad" style="padding:12px;text-decoration:none;color:inherit;border-color:var(--n-200)">
+          <div style="font-weight:600;color:var(--c-navy)">Pengerusi &middot; LGM</div>
+          <div style="font-size:13px;color:var(--n-500)">Kosong 28 Jun 2026 &middot; tempoh 3 tahun</div>
+        </a>
+        <a href="alp-06-wizard-pencalonan.html" class="card card-pad" style="padding:12px;text-decoration:none;color:inherit;border-color:var(--n-200)">
+          <div style="font-weight:600;color:var(--c-navy)">Pengarah Urusan &middot; RISDA</div>
+          <div style="font-size:13px;color:var(--n-500)">Kosong 3 Jun 2026 &middot; tempoh 2 tahun</div>
+        </a>
+        <a href="alp-06-wizard-pencalonan.html" class="card card-pad" style="padding:12px;text-decoration:none;color:inherit;border-color:var(--n-200)">
+          <div style="font-weight:600;color:var(--c-navy)">Ahli Lembaga &middot; MPOB</div>
+          <div style="font-size:13px;color:var(--n-500)">Kosong segera &middot; tempoh 3 tahun</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mine = window.DATA.pencalonan.slice(0, 6);
+      document.getElementById('recent').innerHTML = `
+        <thead><tr><th>ID</th><th>Calon</th><th>Agensi</th><th>Jawatan</th><th>Status</th><th></th></tr></thead>
+        <tbody>${mine.map(p => {
+          const [cls, lbl] = window.DATA.chipForPenc(p.status);
+          return `<tr>
+            <td><strong>${p.id}</strong></td>
+            <td>${p.calon}</td>
+            <td>${p.agensi}</td>
+            <td>${p.jawatan}</td>
+            <td><span class="chip ${cls}"><span class="dot"></span>${lbl}</span></td>
+            <td><a href="alp-08-detail-pencalonan.html">Lihat</a></td>
+          </tr>`;
+        }).join('')}</tbody>`;
+    });
+  </script>
+</body>
+</html>

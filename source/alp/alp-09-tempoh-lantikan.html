@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tempoh Lantikan &middot; ALP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="alp-09" data-role="alp_penyedia" data-title="Pengurusan Tempoh Lantikan" data-sub="Pemantauan kitaran lantikan dengan amaran SOC klausa 41">
+  <div data-page-action style="display:flex;gap:8px">
+    <button class="btn btn-ghost">Eksport</button>
+    <a class="btn btn-secondary" href="alp-14-notifikasi.html">Tetapan Notifikasi</a>
+  </div>
+
+  <div class="card card-pad" style="background:var(--c-orange);color:#fff;margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85">Amaran Kritikal SOC Klausa 41</div>
+        <div style="font-size:16px;font-weight:600;margin-top:4px">1 lantikan tamat dalam 5 hari &middot; 1 lantikan tamat dalam 30 hari</div>
+      </div>
+      <span class="chip chip-kritikal" style="background:#fff;color:var(--c-orange)">!</span>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-bottom:16px">
+    <input class="input" style="flex:1" placeholder="Cari calon, agensi, jawatan...">
+    <select class="select" style="flex:0 0 180px"><option>Semua Agensi</option><option>LGM</option><option>MPOB</option><option>FELDA</option><option>LPP</option><option>RISDA</option><option>MARDI</option></select>
+    <select class="select" style="flex:0 0 200px"><option>Semua Status</option><option>Aktif</option><option>Hampir Tamat 30 hari</option><option>Hampir Tamat 5 hari</option><option>Tamat Tempoh</option></select>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table" id="tbl"></table>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const active = window.DATA.pencalonan.filter(p => ['aktif','hampir_30','hampir_5','tamat'].includes(p.status));
+      document.getElementById('tbl').innerHTML = `
+        <thead><tr><th>ID</th><th>Calon</th><th>Agensi</th><th>Jawatan</th><th>Mula</th><th>Tamat</th><th>Status</th><th></th></tr></thead>
+        <tbody>${active.map(p => {
+          const [cls, lbl] = window.DATA.chipForPenc(p.status);
+          return `<tr>
+            <td><strong>${p.id}</strong></td>
+            <td>${p.calon}</td>
+            <td>${p.agensi}</td>
+            <td>${p.jawatan}</td>
+            <td>${p.mula}</td>
+            <td>${p.tamat}</td>
+            <td><span class="chip ${cls}"><span class="dot"></span>${lbl}</span></td>
+            <td><a href="alp-08-detail-pencalonan.html">Lihat</a> &middot; <a href="alp-06-wizard-pencalonan.html">Lantik Semula</a></td>
+          </tr>`;
+        }).join('')}</tbody>`;
+    });
+  </script>
+</body>
+</html>

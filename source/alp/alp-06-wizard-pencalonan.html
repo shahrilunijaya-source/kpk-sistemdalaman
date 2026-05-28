@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penyediaan Pencalonan &middot; ALP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="alp-06" data-role="alp_penyedia" data-title="Penyediaan Pencalonan" data-sub="Wizard 5 langkah &middot; PNC2026-019 (draf)">
+
+  <div class="card card-pad" style="margin-bottom:16px">
+    <ol style="list-style:none;display:flex;justify-content:space-between;gap:8px">
+      <li style="flex:1;display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:var(--s-success);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">1</div><div><div style="font-weight:600;color:var(--c-navy);font-size:13px">Pilih Calon</div></div></li>
+      <li style="flex:1;display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:var(--s-success);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">2</div><div><div style="font-weight:600;color:var(--c-navy);font-size:13px">Agensi &amp; Jawatan</div></div></li>
+      <li style="flex:1;display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:var(--c-orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">3</div><div><div style="font-weight:600;color:var(--c-navy);font-size:13px">Akta &amp; Seksyen</div></div></li>
+      <li style="flex:1;display:flex;align-items:center;gap:8px;opacity:.5"><div style="width:32px;height:32px;border-radius:50%;background:var(--n-200);color:var(--n-500);display:flex;align-items:center;justify-content:center;font-weight:700">4</div><div><div style="font-weight:600;font-size:13px">Tempoh</div></div></li>
+      <li style="flex:1;display:flex;align-items:center;gap:8px;opacity:.5"><div style="width:32px;height:32px;border-radius:50%;background:var(--n-200);color:var(--n-500);display:flex;align-items:center;justify-content:center;font-weight:700">5</div><div><div style="font-weight:600;font-size:13px">Sahkan</div></div></li>
+    </ol>
+  </div>
+
+  <div class="card" style="max-width:880px">
+    <div class="card-head"><h3>Langkah 3 daripada 5 &middot; Pilih Akta &amp; Seksyen</h3></div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:16px">
+      <div class="banner banner-info">Maklumat langkah 1 &amp; 2 (boleh diedit): <strong>Calon</strong> Tan Sri Dr. Ahmad bin Daud &middot; <strong>Agensi</strong> MPOB &middot; <strong>Jawatan</strong> Pengerusi</div>
+
+      <div class="field"><label>Akta Yang Berkaitan <span class="req">*</span></label>
+        <select class="select" required>
+          <option>Akta Lembaga Minyak Sawit Malaysia 1998 (Akta 582)</option>
+          <option>Akta Industri Pelancongan 1992</option>
+        </select>
+      </div>
+
+      <div class="field"><label>Seksyen / Peruntukan <span class="req">*</span></label>
+        <input class="input" value="Seksyen 5(2)(a) - Pelantikan Pengerusi oleh Yang di-Pertuan Agong atas nasihat Menteri" required>
+      </div>
+
+      <div class="field"><label>Jenis Lantikan <span class="req">*</span></label>
+        <select class="select">
+          <option>Pelantikan Baharu</option>
+          <option>Pelantikan Semula (sambungan tempoh)</option>
+          <option>Pelantikan Ganti</option>
+        </select>
+      </div>
+
+      <div class="field"><label>Justifikasi Pelantikan</label>
+        <textarea class="textarea">Tan Sri Dr. Ahmad bin Daud mempunyai 30 tahun pengalaman dalam industri komoditi pertanian dan telah berkhidmat sebagai Pengerusi LGM dari 2018 hingga 2023. Latar belakang akademik (PhD Ekonomi Pertanian, Cambridge) dan rangkaian antarabangsa beliau menjadikan beliau calon yang sangat sesuai untuk memimpin MPOB dalam fasa peralihan transformasi industri sawit mampan.</textarea>
+      </div>
+
+      <div class="field"><label>Salinan Akta (Lampiran)</label><input class="input" type="file"></div>
+    </div>
+    <div class="card-foot">
+      <button class="btn btn-ghost">&lsaquo; Langkah Sebelum</button>
+      <button class="btn btn-secondary">Simpan Draf</button>
+      <button class="btn btn-primary">Langkah Berikut &rsaquo;</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Surat Keluar &middot; PS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="ps-04" data-role="ps_pengguna" data-title="Daftar Surat Keluar" data-sub="Rekod surat keluar kepada pihak luar">
+
+  <form onsubmit="event.preventDefault(); window.__toast('Surat keluar SK2026-0188 telah didaftarkan.'); setTimeout(()=>location.href='ps-07-edaran-surat.html',900);" style="max-width:880px">
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>1. Maklumat Surat</h3></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="field"><label>No. Rujukan KPK <span class="req">*</span></label><input class="input" value="KPK/BPM/100-1/2/2 Jld.1 (18)" readonly></div>
+        <div class="field"><label>Tarikh Surat <span class="req">*</span></label><input class="input" type="date" value="2026-05-28" required></div>
+        <div class="field" style="grid-column:1/-1"><label>Perkara <span class="req">*</span></label><input class="input" value="Maklum balas permohonan statistik komoditi suku tahun pertama" required></div>
+        <div class="field" style="grid-column:1/-1"><label>Ringkasan</label><textarea class="textarea">Maklum balas terperinci kepada permohonan JPM bertarikh 28 Mei 2026.</textarea></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>2. Pengirim Dalaman</h3></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="field"><label>Nama Penandatangan</label><input class="input" value="Datuk Ahmad bin Rahman" readonly></div>
+        <div class="field"><label>Jawatan</label><input class="input" value="Ketua Setiausaha" readonly></div>
+        <div class="field"><label>Bahagian</label><input class="input" value="Pejabat KSU" readonly></div>
+        <div class="field"><label>Bahagian Pemproses</label><input class="input" value="BPM" readonly></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>3. Penerima Luaran</h3></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="field"><label>Agensi Penerima <span class="req">*</span></label>
+          <select class="select"><option>Jabatan Perdana Menteri</option><option>Kementerian Kewangan</option><option>MPOB</option><option>FELDA</option><option>MARDI</option></select>
+        </div>
+        <div class="field"><label>Pegawai Penerima</label><input class="input" value="En. Ahmad Faiz"></div>
+        <div class="field" style="grid-column:1/-1"><label>Alamat</label><input class="input" value="Aras 5, Bangunan Perdana Putra, Putrajaya"></div>
+        <div class="field"><label>Kaedah Hantar</label><select class="select"><option>E-mel</option><option>Penghantar</option><option>Pos Berdaftar</option><option>Sistem Surat Tertutup</option></select></div>
+        <div class="field"><label>Salinan Kepada (cc)</label><input class="input" value="BKPP, Sektor Komoditi"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>4. Lampiran</h3></div>
+      <div class="card-body">
+        <div class="field"><label>Surat (PDF) <span class="req">*</span></label><input class="input" type="file" required></div>
+      </div>
+    </div>
+
+    <div style="position:sticky;bottom:0;background:var(--n-50);border-top:1px solid var(--n-200);padding:16px 0;margin-top:24px;display:flex;justify-content:flex-end;gap:12px">
+      <button type="button" class="btn btn-ghost">Batal</button>
+      <button type="button" class="btn btn-secondary">Simpan Draf</button>
+      <button type="submit" class="btn btn-primary">Daftar &amp; Edar</button>
+    </div>
+  </form>
+</body>
+</html>

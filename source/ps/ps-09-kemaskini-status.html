@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kemaskini Status &amp; Tindakan &middot; PS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="ps-05" data-role="ps_pengguna" data-title="Kemaskini Status &amp; Tindakan" data-sub="SM2026-0231 &middot; tindakan terkini">
+
+  <div style="max-width:720px">
+    <div class="banner banner-info" style="margin-bottom:16px">Setiap kemaskini direkod ke dalam jejak audit dan menjana notifikasi automatik kepada pendaftar asal.</div>
+
+    <form onsubmit="event.preventDefault(); window.__toast('Status SM2026-0231 dikemaskini ke Selesai.'); setTimeout(()=>location.href='ps-06-detail-surat.html',900)" class="card">
+      <div class="card-head"><h3>Maklumat Surat</h3><span class="chip chip-menunggu"><span class="dot"></span>Dalam Tindakan</span></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div><div style="color:var(--n-500);font-size:13px">ID</div><div style="font-weight:500">SM2026-0231</div></div>
+        <div><div style="color:var(--n-500);font-size:13px">Rujukan</div><div style="font-weight:500">JPM/100-2/3 Jld.2 (12)</div></div>
+        <div><div style="color:var(--n-500);font-size:13px">Perkara</div><div style="font-weight:500">Permohonan statistik sawit Q1 2026</div></div>
+        <div><div style="color:var(--n-500);font-size:13px">Bahagian</div><div style="font-weight:500">Sektor Komoditi</div></div>
+      </div>
+      <div class="card-head" style="border-top:1px solid var(--n-200);border-bottom:0"><h3>Tindakan</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label>Status Baharu <span class="req">*</span></label>
+          <select class="select" required>
+            <option value="">Pilih status...</option>
+            <option selected>Selesai</option>
+            <option>Memerlukan Susulan</option>
+            <option>Pulangkan ke Pendaftar</option>
+            <option>Diarkib (selepas 4 tahun)</option>
+          </select>
+        </div>
+        <div class="field"><label>Catatan / Maklum Balas <span class="req">*</span></label>
+          <textarea class="textarea" required>Surat balasan rasmi telah disediakan dengan No. Rujukan KPK/BPM/100-1/2/2 Jld.1 (18) dan dihantar kepada JPM pada 31 Mei 2026.</textarea>
+        </div>
+        <div class="field"><label>Lampiran Tindakan</label><input class="input" type="file"></div>
+        <div class="field"><label>Notifikasi kepada</label>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px">
+            <label><input type="checkbox" checked> Pendaftar asal</label>
+            <label><input type="checkbox" checked> Pengurus PS</label>
+            <label><input type="checkbox"> Bahagian lain (CC)</label>
+          </div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <button type="button" class="btn btn-ghost">Batal</button>
+        <button type="submit" class="btn btn-primary">Sahkan Kemaskini</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
