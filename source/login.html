@@ -31,10 +31,15 @@
       <div class="login-card">
         <h2>Log Masuk</h2>
         <div class="sub">Sila masukkan kredensial rasmi anda.</div>
-        <form onsubmit="event.preventDefault(); location.href='mfa.html';">
+        <form onsubmit="event.preventDefault(); localStorage.setItem('kpk_role', document.getElementById('persona').value); location.href='mfa.html';">
           <div class="field">
             <label>E-mel Rasmi <span class="req">*</span></label>
-            <input class="input" type="email" value="azman@kpk.gov.my" required>
+            <select class="select" id="persona" required>
+              <option value="pemohon">azman@kpk.gov.my &middot; Pemohon (BPM)</option>
+              <option value="pengurus">mariam@kpk.gov.my &middot; Pengurus Sistem (BPM)</option>
+              <option value="pemandu">halim@kpk.gov.my &middot; Pemandu (BPM)</option>
+            </select>
+            <span class="help">Pilih akaun demo untuk meneruskan.</span>
           </div>
           <div class="field">
             <label>Kata Laluan <span class="req">*</span></label>
