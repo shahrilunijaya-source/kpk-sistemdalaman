@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borang Tempahan Baharu &middot; TK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="tk-04" data-role="pemohon" data-title="Borang Tempahan Baharu" data-sub="Lengkapkan butiran perjalanan dan pilih kenderaan">
+
+  <form onsubmit="event.preventDefault(); window.__toast('Tempahan #TK2026-0043 telah dihantar untuk kelulusan.'); setTimeout(()=>location.href='tk-05-senarai-tempahan.html',900);" style="max-width:880px">
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>1. Maklumat Pemohon</h3></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="field"><label>Nama Penuh</label><input class="input" value="Azman bin Ibrahim" readonly></div>
+        <div class="field"><label>No. Pekerja</label><input class="input" value="KPK001234" readonly></div>
+        <div class="field"><label>Bahagian</label><input class="input" value="Bahagian Pengurusan Maklumat" readonly></div>
+        <div class="field"><label>No. Telefon</label><input class="input" value="012-345 6789"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>2. Butiran Perjalanan</h3></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="field"><label>Tarikh Mula <span class="req">*</span></label><input class="input" type="date" value="2026-05-30" required></div>
+        <div class="field"><label>Masa Mula <span class="req">*</span></label><input class="input" type="time" value="08:00" required></div>
+        <div class="field"><label>Tarikh Tamat <span class="req">*</span></label><input class="input" type="date" value="2026-05-30" required></div>
+        <div class="field"><label>Masa Tamat <span class="req">*</span></label><input class="input" type="time" value="17:00" required></div>
+        <div class="field" style="grid-column:1/-1"><label>Destinasi <span class="req">*</span></label><input class="input" placeholder="contoh: KLIA Terminal 1" value="KLIA Terminal 1" required></div>
+        <div class="field" style="grid-column:1/-1"><label>Tujuan Perjalanan <span class="req">*</span></label><textarea class="textarea" required>Menghadiri mesyuarat penyelarasan dengan agensi penerbangan.</textarea></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>3. Pilihan Kenderaan</h3></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="field">
+          <label>Jenis Kenderaan <span class="req">*</span></label>
+          <select class="select" required>
+            <option>Sedan</option><option>MPV</option><option>Van</option><option>4WD</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Kenderaan Tersedia <span class="req">*</span></label>
+          <select class="select" id="kend"></select>
+          <span class="help">Hanya kenderaan tersedia pada tarikh dipilih dipaparkan.</span>
+        </div>
+        <div class="field"><label>Jumlah Penumpang</label><input class="input" type="number" min="1" value="2"></div>
+        <div class="field"><label>Pemandu Diperlukan</label><select class="select"><option>Ya</option><option>Tidak (saya pandu sendiri)</option></select></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>4. Lampiran (Pilihan)</h3></div>
+      <div class="card-body">
+        <div class="field"><label>Surat Sokongan / Jemputan</label><input class="input" type="file"></div>
+      </div>
+    </div>
+
+    <div style="position:sticky;bottom:0;background:var(--n-50);border-top:1px solid var(--n-200);padding:16px 0;margin-top:24px;display:flex;justify-content:flex-end;gap:12px">
+      <button type="button" class="btn btn-ghost">Batal</button>
+      <button type="button" class="btn btn-secondary">Simpan Draf</button>
+      <button type="submit" class="btn btn-primary">Hantar untuk Kelulusan</button>
+    </div>
+  </form>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sel = document.getElementById('kend');
+      sel.innerHTML = window.DATA.vehicles.filter(v => v.status === 'Tersedia').map(v => `<option>${v.plate} &middot; ${v.model}</option>`).join('');
+    });
+  </script>
+</body>
+</html>

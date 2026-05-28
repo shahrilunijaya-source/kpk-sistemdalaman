@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penugasan Pemandu &middot; TK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="tk-11" data-role="pengurus" data-title="Penugasan Pemandu" data-sub="Padankan tempahan diluluskan dengan pemandu tersedia">
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card">
+      <div class="card-head"><h3>Tempahan Belum Ditugaskan (3)</h3></div>
+      <div id="jobs" style="padding:8px;display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Pemandu Tersedia (3)</h3></div>
+      <div id="drv" style="padding:8px;display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const jobs = window.DATA.bookings.filter(b => b.status === 'diluluskan').concat(window.DATA.bookings.filter(b=>b.status==='menunggu').slice(0,2));
+      document.getElementById('jobs').innerHTML = jobs.slice(0,3).map(b => `
+        <div class="card card-pad" style="padding:12px;border-color:var(--n-200)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>${b.id}</strong>
+            <span style="font-size:12px;color:var(--n-500)">${b.tarikh} ${b.masa}</span>
+          </div>
+          <div style="margin-top:4px">${b.destinasi}</div>
+          <div style="font-size:13px;color:var(--n-500);margin-top:4px">${b.kenderaan} &middot; ${b.pemohon}</div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <select class="select" style="flex:1;height:32px;font-size:13px">
+              <option>Pilih Pemandu...</option>
+              ${window.DATA.drivers.filter(d => d.status==='Tersedia').map(d => `<option>${d.name}</option>`).join('')}
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="window.__toast('Pemandu ditugaskan untuk ${b.id}.')">Tugaskan</button>
+          </div>
+        </div>`).join('');
+      document.getElementById('drv').innerHTML = window.DATA.drivers.map(d => `
+        <div class="card card-pad" style="padding:12px;border-color:var(--n-200);display:flex;align-items:center;gap:12px">
+          <div class="avatar">${d.name.split(' ').map(s=>s[0]).slice(0,2).join('')}</div>
+          <div style="flex:1">
+            <div style="font-weight:600;color:var(--c-navy)">${d.name}</div>
+            <div style="font-size:13px;color:var(--n-500)">Lesen: ${d.license}</div>
+          </div>
+          <span class="chip ${d.status==='Tersedia'?'chip-diluluskan':d.status==='Bertugas'?'chip-perjalanan':'chip-draf'}"><span class="dot"></span>${d.status}</span>
+        </div>`).join('');
+    });
+  </script>
+</body>
+</html>

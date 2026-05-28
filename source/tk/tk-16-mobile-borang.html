@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390, initial-scale=1">
+  <title>Tempah Baharu &middot; Mudah Alih</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+</head>
+<body style="max-width:390px;margin:0 auto;background:var(--n-50)">
+  <header style="background:var(--c-navy);color:#fff;padding:16px;display:flex;align-items:center;gap:12px">
+    <button style="background:transparent;border:0;color:#fff;font-size:20px">&lsaquo;</button>
+    <div style="flex:1"><div style="font-size:12px;opacity:.7">TK &middot; Tempahan</div><div style="font-weight:600">Borang Baharu</div></div>
+    <button style="background:transparent;border:0;color:#fff">&middot;&middot;&middot;</button>
+  </header>
+
+  <main style="padding:16px;padding-bottom:80px">
+    <details open style="background:#fff;border:1px solid var(--n-200);border-radius:8px;margin-bottom:12px">
+      <summary style="padding:16px;font-weight:600;color:var(--c-navy);cursor:pointer">1. Maklumat Pemohon</summary>
+      <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label>Nama</label><input class="input" value="Azman bin Ibrahim" readonly></div>
+        <div class="field"><label>No. Telefon</label><input class="input" value="012-345 6789"></div>
+      </div>
+    </details>
+    <details open style="background:#fff;border:1px solid var(--n-200);border-radius:8px;margin-bottom:12px">
+      <summary style="padding:16px;font-weight:600;color:var(--c-navy);cursor:pointer">2. Butiran Perjalanan</summary>
+      <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label>Tarikh Mula</label><input class="input" type="date" value="2026-05-30"></div>
+        <div class="field"><label>Masa Mula</label><input class="input" type="time" value="08:00"></div>
+        <div class="field"><label>Destinasi</label><input class="input" value="KLIA Terminal 1"></div>
+      </div>
+    </details>
+    <details style="background:#fff;border:1px solid var(--n-200);border-radius:8px;margin-bottom:12px">
+      <summary style="padding:16px;font-weight:600;color:var(--c-navy);cursor:pointer">3. Pilihan Kenderaan</summary>
+    </details>
+    <details style="background:#fff;border:1px solid var(--n-200);border-radius:8px">
+      <summary style="padding:16px;font-weight:600;color:var(--c-navy);cursor:pointer">4. Lampiran</summary>
+    </details>
+  </main>
+
+  <footer style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;background:#fff;border-top:1px solid var(--n-200);padding:12px 16px;display:flex;gap:8px">
+    <button class="btn btn-ghost" style="flex:1">Draf</button>
+    <button class="btn btn-primary" style="flex:2">Hantar</button>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengurusan Pengguna &amp; Peranan &middot; TK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="tk-14" data-role="pengurus" data-title="Pengurusan Pengguna &amp; Peranan" data-sub="Kawalan akses berasaskan peranan (RBAC)">
+  <a class="btn btn-primary" href="#" data-page-action>+ Tambah Pengguna</a>
+
+  <div class="table-wrap">
+    <table class="table" id="usr"></table>
+    <div class="table-foot"><span>6 pengguna</span><span>&lsaquo; 1 &rsaquo;</span></div>
+  </div>
+
+  <div class="modal-backdrop" id="roles">
+    <div class="modal modal-lg">
+      <div class="card-head"><h3>Matriks Peranan &middot; Azman bin Ibrahim</h3></div>
+      <div class="card-body" style="overflow:auto">
+        <table class="table">
+          <thead><tr><th>Modul</th><th>Lihat</th><th>Cipta</th><th>Edit</th><th>Padam</th><th>Lulus</th></tr></thead>
+          <tbody>
+            <tr><td>Tempahan Sendiri</td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+            <tr><td>Tempahan Bahagian</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+            <tr><td>Kelulusan</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+            <tr><td>Pengurusan Kenderaan</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+            <tr><td>Pengurusan Pemandu</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+            <tr><td>Laporan</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-ghost" onclick="window.__closeModal('roles')">Batal</button>
+        <button class="btn btn-primary" onclick="window.__closeModal('roles'); window.__toast('Peranan dikemaskini.')">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('usr').innerHTML = `
+        <thead><tr><th>Nama</th><th>Bahagian</th><th>Peranan</th><th>E-mel</th><th></th></tr></thead>
+        <tbody>${window.DATA.users.map(u => `<tr>
+          <td><strong>${u.name}</strong></td>
+          <td>${u.bahagian}</td>
+          <td><span class="chip chip-baharu"><span class="dot"></span>${u.peranan}</span></td>
+          <td>${u.email}</td>
+          <td><a href="#" onclick="event.preventDefault();window.__openModal('roles')">Edit Peranan</a></td>
+        </tr>`).join('')}</tbody>`;
+    });
+  </script>
+</body>
+</html>

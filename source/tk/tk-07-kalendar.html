@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalendar Ketersediaan &middot; TK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="tk-07" data-role="pengurus" data-title="Kalendar Ketersediaan" data-sub="Pandangan minggu &middot; 26 Mei &ndash; 1 Jun 2026">
+  <div data-page-action style="display:flex;gap:8px">
+    <button class="btn btn-ghost">&lsaquo; Minggu Lalu</button>
+    <button class="btn btn-ghost">Hari Ini</button>
+    <button class="btn btn-ghost">Minggu Hadapan &rsaquo;</button>
+  </div>
+
+  <div style="display:flex;gap:16px;margin-bottom:16px;font-size:13px;color:var(--n-700)">
+    <span><span class="tier tier-1">Sedan</span></span>
+    <span><span class="tier tier-2">MPV</span></span>
+    <span><span class="tier tier-3">Van</span></span>
+    <span><span class="tier tier-4">4WD</span></span>
+  </div>
+
+  <div class="card" style="overflow:auto">
+    <table class="table" style="min-width:880px">
+      <thead>
+        <tr>
+          <th style="width:140px">Kenderaan</th>
+          <th>Isn 26/5</th><th>Sel 27/5</th><th>Rab 28/5</th><th>Kha 29/5</th><th>Jum 30/5</th><th>Sab 31/5</th><th>Ahd 1/6</th>
+        </tr>
+      </thead>
+      <tbody id="cal"></tbody>
+    </table>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cells = {
+        'WPK 4521 K': ['-', '-', '-', 'Booked', '-', '-', '-'],
+        'WPK 4522 K': ['Booked', '-', '-', '-', '-', '-', '-'],
+        'WPK 7710 K': ['-', '-', 'Booked', '-', 'Booked', '-', '-'],
+        'WPK 7711 K': ['-', 'Booked', '-', '-', '-', '-', '-'],
+        'WPK 8830 K': ['Servis', 'Servis', '-', '-', '-', '-', '-'],
+        'WPK 8831 K': ['-', '-', 'Booked', '-', '-', '-', '-'],
+        'WPK 9920 K': ['-', '-', '-', '-', '-', '-', '-'],
+        'WPK 9921 K': ['Booked', '-', '-', 'Booked', '-', '-', '-'],
+      };
+      const tierFor = plate => {
+        const v = window.DATA.vehicles.find(x => x.plate === plate);
+        return `tier-${v.kelas}`;
+      };
+      const rows = Object.entries(cells).map(([plate, days]) => `<tr>
+        <td><strong>${plate}</strong></td>
+        ${days.map(d => {
+          if (d === 'Booked') return `<td><span class="tier ${tierFor(plate)}">Tempahan</span></td>`;
+          if (d === 'Servis') return `<td><span class="chip chip-draf">Servis</span></td>`;
+          return `<td style="color:var(--n-300)">-</td>`;
+        }).join('')}
+      </tr>`).join('');
+      document.getElementById('cal').innerHTML = rows;
+    });
+  </script>
+</body>
+</html>

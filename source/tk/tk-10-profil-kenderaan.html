@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil Kenderaan WPK 4521 K &middot; TK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="tk-09" data-role="pengurus" data-title="WPK 4521 K &middot; Toyota Vios" data-sub="Kelas 1 &middot; Sedan &middot; Status: Tersedia">
+  <div data-page-action style="display:flex;gap:8px">
+    <button class="btn btn-ghost">Cetak</button>
+    <button class="btn btn-secondary">Kemaskini</button>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:16px;display:grid;grid-template-columns:80px 1fr 1fr 1fr;gap:24px;align-items:center">
+    <div style="width:80px;height:80px;background:var(--c-bluebg);color:var(--c-navy);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:32px">&#9991;</div>
+    <div><div style="color:var(--n-500);font-size:13px">No. Pendaftaran</div><div style="font-weight:600;font-size:18px;color:var(--c-navy)">WPK 4521 K</div></div>
+    <div><div style="color:var(--n-500);font-size:13px">Tahun</div><div style="font-weight:600;color:var(--c-navy)">2021</div></div>
+    <div><div style="color:var(--n-500);font-size:13px">Pemilik Berdaftar</div><div style="font-weight:600;color:var(--c-navy)">KPK BPM</div></div>
+  </div>
+
+  <div class="tabs" data-tab-group>
+    <button data-tab="maklumat" class="active">Maklumat</button>
+    <button data-tab="servis">Log Penyelenggaraan</button>
+    <button data-tab="sejarah">Sejarah Tempahan</button>
+  </div>
+
+  <div data-tab-panel="maklumat">
+    <div class="card card-pad" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div><div style="color:var(--n-500);font-size:13px">Jenis</div><div style="font-weight:500">Sedan</div></div>
+      <div><div style="color:var(--n-500);font-size:13px">Model</div><div style="font-weight:500">Toyota Vios 1.5G</div></div>
+      <div><div style="color:var(--n-500);font-size:13px">Warna</div><div style="font-weight:500">Putih Mutiara</div></div>
+      <div><div style="color:var(--n-500);font-size:13px">Kapasiti</div><div style="font-weight:500">5 penumpang</div></div>
+      <div><div style="color:var(--n-500);font-size:13px">Cukai Jalan Sah Sehingga</div><div style="font-weight:500">31 Disember 2026</div></div>
+      <div><div style="color:var(--n-500);font-size:13px">Insurans Sah Sehingga</div><div style="font-weight:500">31 Disember 2026</div></div>
+    </div>
+  </div>
+
+  <div data-tab-panel="servis" style="display:none">
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Tarikh</th><th>Jenis Servis</th><th>Bengkel</th><th>Kos (RM)</th><th>Catatan</th></tr></thead>
+        <tbody>
+          <tr><td>2026-03-12</td><td>Servis Berkala 50,000km</td><td>Toyota Service Centre Putrajaya</td><td>650.00</td><td>Tukar minyak, brek, tayar.</td></tr>
+          <tr><td>2025-09-10</td><td>Servis Berkala 40,000km</td><td>Toyota Service Centre Putrajaya</td><td>420.00</td><td>Tukar minyak dan air radiator.</td></tr>
+          <tr><td>2025-03-08</td><td>Pembaikan Aircond</td><td>Aircond Specialist Bangi</td><td>280.00</td><td>Gas semula dan periksa kompresor.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div data-tab-panel="sejarah" style="display:none">
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>ID</th><th>Tarikh</th><th>Pemohon</th><th>Destinasi</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>TK2026-0042</td><td>2026-05-29</td><td>Azman bin Ibrahim</td><td>KLIA Terminal 1</td><td><span class="chip chip-menunggu"><span class="dot"></span>Menunggu</span></td></tr>
+          <tr><td>TK2026-0033</td><td>2026-06-02</td><td>Mariam binti Sallehuddin</td><td>Putrajaya, MOA</td><td><span class="chip chip-menunggu"><span class="dot"></span>Menunggu</span></td></tr>
+          <tr><td>TK2026-0025</td><td>2026-05-15</td><td>Azman bin Ibrahim</td><td>Shah Alam UiTM</td><td><span class="chip chip-selesai"><span class="dot"></span>Selesai</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

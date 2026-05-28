@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelulusan Inbox &middot; TK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="tk-08" data-role="pengurus" data-title="Kelulusan Inbox" data-sub="Permohonan menunggu tindakan anda">
+  <div data-page-action style="display:flex;gap:8px">
+    <button class="btn btn-ghost">Pilih Semua</button>
+    <button class="btn btn-primary" onclick="window.__toast('4 tempahan telah diluluskan secara pukal.')">Lulus Pukal (4)</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:340px 1fr;gap:16px;height:calc(100vh - 200px)">
+    <div class="card" style="overflow-y:auto">
+      <div class="card-head"><h3>4 Permohonan</h3></div>
+      <div id="list" style="display:flex;flex-direction:column"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>TK2026-0042 &middot; Azman bin Ibrahim</h3><span class="chip chip-menunggu"><span class="dot"></span>Menunggu Kelulusan</span></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div><div style="color:var(--n-500);font-size:13px">Tarikh</div><div style="font-weight:500">29 Mei 2026, 08:00 &ndash; 17:00</div></div>
+        <div><div style="color:var(--n-500);font-size:13px">Destinasi</div><div style="font-weight:500">KLIA Terminal 1</div></div>
+        <div><div style="color:var(--n-500);font-size:13px">Kenderaan Dipilih</div><div style="font-weight:500">WPK 4521 K &middot; Toyota Vios</div></div>
+        <div><div style="color:var(--n-500);font-size:13px">Penumpang</div><div style="font-weight:500">2 orang</div></div>
+        <div style="grid-column:1/-1"><div style="color:var(--n-500);font-size:13px">Tujuan</div><div>Menghadiri mesyuarat penyelarasan dengan agensi penerbangan.</div></div>
+        <div style="grid-column:1/-1">
+          <div class="banner banner-info">Kenderaan WPK 4521 K tersedia pada slot dipilih. Tiada konflik tempahan.</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-ghost" onclick="window.__openModal('reject')">Tolak</button>
+        <button class="btn btn-secondary">Minta Maklumat Tambahan</button>
+        <button class="btn btn-primary" onclick="window.__toast('TK2026-0042 telah diluluskan.')">Luluskan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="reject">
+    <div class="modal modal-md">
+      <div class="card-head"><h3>Tolak Permohonan</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+        <div class="field"><label>Sebab Penolakan <span class="req">*</span></label>
+          <select class="select"><option>Kenderaan tidak tersedia</option><option>Justifikasi tidak mencukupi</option><option>Bertindih dengan tempahan lain</option><option>Lain-lain</option></select>
+        </div>
+        <div class="field"><label>Catatan kepada Pemohon</label><textarea class="textarea" placeholder="Jelaskan supaya pemohon dapat memohon semula..."></textarea></div>
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-ghost" onclick="window.__closeModal('reject')">Batal</button>
+        <button class="btn btn-danger" onclick="window.__closeModal('reject'); window.__toast('TK2026-0042 telah ditolak.','error');">Sahkan Tolak</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = window.DATA.bookings.filter(b => b.status === 'menunggu').slice(0,4);
+      document.getElementById('list').innerHTML = items.map((b,i) => `
+        <label style="display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--n-100);${i===0?'background:var(--c-bluebg)':''}">
+          <input type="checkbox" ${i===0?'checked':''}>
+          <div style="flex:1">
+            <div style="font-size:13px;color:var(--n-500)">${b.id}</div>
+            <div style="font-weight:600;color:var(--c-navy)">${b.pemohon}</div>
+            <div style="font-size:13px;color:var(--n-700)">${b.destinasi}</div>
+            <div style="font-size:12px;color:var(--n-500);margin-top:4px">${b.tarikh} ${b.masa}</div>
+          </div>
+        </label>`).join('');
+    });
+  </script>
+</body>
+</html>

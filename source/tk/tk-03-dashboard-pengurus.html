@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Pengurus &middot; Sistem Tempahan Kenderaan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="tk-03" data-role="pengurus" data-title="Dashboard Pengurus" data-sub="Operasi tempahan kenderaan ministry-wide">
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px">
+    <div class="kpi"><div class="label">Permohonan Baharu</div><div class="value">4</div><div class="delta">Hari ini</div></div>
+    <div class="kpi"><div class="label">Pending Kelulusan</div><div class="value">7</div><div class="delta neg">2 melebihi SLA</div></div>
+    <div class="kpi"><div class="label">Kenderaan Keluar</div><div class="value">3</div><div class="delta">Daripada 8</div></div>
+    <div class="kpi"><div class="label">Kenderaan Tersedia</div><div class="value">5</div><div class="delta">63% utiliti</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:24px">
+    <div class="card">
+      <div class="card-head"><h3>Permohonan Menunggu Kelulusan</h3><a href="tk-08-kelulusan-inbox.html" style="font-size:13px">Buka Inbox &rarr;</a></div>
+      <div class="table-wrap" style="border:0;border-radius:0">
+        <table class="table" id="pending"></table>
+      </div>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:16px;font-weight:600;color:var(--c-navy);margin-bottom:16px">Utiliti Kenderaan</h3>
+      <svg viewBox="0 0 320 180" style="width:100%;height:auto">
+        <g font-family="Inter" font-size="11" fill="#64748b">
+          <text x="0" y="14">Sedan</text><rect x="80" y="4" width="140" height="14" fill="#1e4fd6"/><text x="226" y="14" fill="#0a1e5c">70%</text>
+          <text x="0" y="44">MPV</text><rect x="80" y="34" width="170" height="14" fill="#1e4fd6"/><text x="256" y="44" fill="#0a1e5c">85%</text>
+          <text x="0" y="74">Van</text><rect x="80" y="64" width="90" height="14" fill="#1e4fd6"/><text x="176" y="74" fill="#0a1e5c">45%</text>
+          <text x="0" y="104">4WD</text><rect x="80" y="94" width="110" height="14" fill="#1e4fd6"/><text x="196" y="104" fill="#0a1e5c">55%</text>
+        </g>
+        <text x="0" y="160" font-family="Inter" font-size="11" fill="#64748b">Purata 14 hari &middot; Sasaran 75%</text>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const pend = window.DATA.bookings.filter(b => b.status === 'menunggu').slice(0, 5);
+      document.getElementById('pending').innerHTML = `
+        <thead><tr><th>ID</th><th>Pemohon</th><th>Tarikh</th><th>Destinasi</th><th></th></tr></thead>
+        <tbody>${pend.map(b => `<tr>
+          <td><strong>${b.id}</strong></td>
+          <td>${b.pemohon}</td>
+          <td>${b.tarikh} ${b.masa}</td>
+          <td>${b.destinasi}</td>
+          <td><a href="tk-08-kelulusan-inbox.html">Semak</a></td>
+        </tr>`).join('')}</tbody>`;
+    });
+  </script>
+</body>
+</html>

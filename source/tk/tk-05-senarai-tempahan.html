@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tempahan Saya &middot; TK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="tk-05" data-role="pemohon" data-title="Tempahan Saya" data-sub="Semua tempahan yang anda buat">
+  <a class="btn btn-primary" href="tk-04-borang-tempahan.html" data-page-action>+ Tempah Baharu</a>
+
+  <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+    <div style="flex:1; min-width:240px"><input class="input" placeholder="Cari ID, destinasi, kenderaan..."></div>
+    <input class="input" type="date" style="flex:0 0 160px" value="2026-05-01">
+    <input class="input" type="date" style="flex:0 0 160px" value="2026-06-30">
+    <button class="btn btn-ghost">Tapis</button>
+  </div>
+
+  <div class="tabs" data-tab-group>
+    <button data-tab="semua" class="active">Semua (8)</button>
+    <button data-tab="aktif">Aktif (3)</button>
+    <button data-tab="selesai">Selesai (3)</button>
+    <button data-tab="draf">Draf (1)</button>
+    <button data-tab="ditolak">Ditolak (1)</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table" id="tbl"></table>
+    <div class="table-foot"><span>Menunjukkan 8 daripada 8 rekod</span><span>&lsaquo; 1 &rsaquo;</span></div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mine = window.DATA.bookings.filter(b => b.pemohon === 'Azman bin Ibrahim');
+      document.getElementById('tbl').innerHTML = `
+        <thead><tr><th class="sort">ID</th><th class="sort">Tarikh</th><th>Destinasi</th><th>Kenderaan</th><th>Status</th><th></th></tr></thead>
+        <tbody>${mine.map(b => {
+          const [cls, lbl] = window.DATA.chipFor(b.status);
+          return `<tr>
+            <td><strong>${b.id}</strong></td>
+            <td>${b.tarikh} ${b.masa}</td>
+            <td>${b.destinasi}</td>
+            <td>${b.kenderaan}</td>
+            <td><span class="chip ${cls}"><span class="dot"></span>${lbl}</span></td>
+            <td><a href="tk-06-detail-tempahan.html">Lihat</a></td>
+          </tr>`;
+        }).join('')}</tbody>`;
+    });
+  </script>
+</body>
+</html>

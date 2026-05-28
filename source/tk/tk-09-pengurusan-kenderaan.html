@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengurusan Kenderaan &middot; TK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+  <script src="../assets/data.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="tk-09" data-role="pengurus" data-title="Pengurusan Kenderaan" data-sub="8 kenderaan rasmi &middot; 5 tersedia">
+  <a class="btn btn-primary" href="#" data-page-action>+ Tambah Kenderaan</a>
+
+  <div style="display:flex;gap:12px;margin-bottom:16px">
+    <input class="input" style="flex:1" placeholder="Cari plat, model...">
+    <select class="select" style="flex:0 0 160px"><option>Semua Jenis</option><option>Sedan</option><option>MPV</option><option>Van</option><option>4WD</option></select>
+    <select class="select" style="flex:0 0 160px"><option>Semua Status</option><option>Tersedia</option><option>Dalam Tempahan</option><option>Servis</option></select>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table" id="veh"></table>
+    <div class="table-foot"><span>8 rekod</span><span>&lsaquo; 1 &rsaquo;</span></div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('veh').innerHTML = `
+        <thead><tr><th>No. Plat</th><th>Jenis</th><th>Model</th><th>Kelas</th><th>Status</th><th>Servis Terakhir</th><th></th></tr></thead>
+        <tbody>${window.DATA.vehicles.map(v => {
+          const statusChip = v.status === 'Tersedia' ? 'chip-diluluskan' : (v.status === 'Servis' ? 'chip-menunggu' : 'chip-baharu');
+          return `<tr>
+            <td><strong>${v.plate}</strong></td>
+            <td>${v.jenis}</td>
+            <td>${v.model}</td>
+            <td><span class="tier tier-${v.kelas}">Kelas ${v.kelas}</span></td>
+            <td><span class="chip ${statusChip}"><span class="dot"></span>${v.status}</span></td>
+            <td>${v.service}</td>
+            <td><a href="tk-10-profil-kenderaan.html">Lihat</a></td>
+          </tr>`;
+        }).join('')}</tbody>`;
+    });
+  </script>
+</body>
+</html>

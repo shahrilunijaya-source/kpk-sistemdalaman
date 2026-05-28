@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390, initial-scale=1">
+  <title>Dashboard &middot; Mudah Alih</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/app.css">
+</head>
+<body style="max-width:390px;margin:0 auto;background:var(--n-50);padding-bottom:80px">
+  <header style="background:var(--c-navy);color:#fff;padding:16px;display:flex;align-items:center;gap:12px">
+    <button style="background:transparent;border:0;color:#fff;font-size:20px">&#9776;</button>
+    <div style="flex:1"><div style="font-size:12px;opacity:.7">TK</div><div style="font-weight:600">Dashboard</div></div>
+    <button style="background:transparent;border:0;color:#fff;position:relative">&#128276;<span style="position:absolute;top:-2px;right:-4px;background:var(--c-orange);color:#fff;font-size:10px;font-weight:700;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center">3</span></button>
+    <div class="avatar">AI</div>
+  </header>
+
+  <main style="padding:16px;display:flex;flex-direction:column;gap:12px">
+    <div style="background:linear-gradient(135deg,var(--c-bluebg),#fff);border-radius:12px;padding:16px">
+      <div style="font-size:13px;color:var(--n-500)">Selamat pagi, Azman</div>
+      <div style="font-weight:600;color:var(--c-navy);font-size:16px;margin-top:4px">3 tempahan menunggu tindakan</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="kpi" style="padding:16px"><div class="label">Aktif</div><div class="value" style="font-size:22px">2</div></div>
+      <div class="kpi" style="padding:16px"><div class="label">Menunggu</div><div class="value" style="font-size:22px">1</div></div>
+    </div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--n-500);text-transform:uppercase;letter-spacing:.04em;margin-top:8px">Terkini</h3>
+    <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:8px">
+      <div class="card card-pad" style="min-width:240px;padding:12px">
+        <div style="display:flex;justify-content:space-between"><strong>TK2026-0042</strong><span class="chip chip-menunggu"><span class="dot"></span>Menunggu</span></div>
+        <div style="margin-top:8px;color:var(--c-navy);font-weight:500">KLIA Terminal 1</div>
+        <div style="font-size:13px;color:var(--n-500)">29 Mei, 08:00</div>
+      </div>
+      <div class="card card-pad" style="min-width:240px;padding:12px">
+        <div style="display:flex;justify-content:space-between"><strong>TK2026-0034</strong><span class="chip chip-menunggu"><span class="dot"></span>Menunggu</span></div>
+        <div style="margin-top:8px;color:var(--c-navy);font-weight:500">Senai Airport</div>
+        <div style="font-size:13px;color:var(--n-500)">30 Mei, 06:00</div>
+      </div>
+    </div>
+  </main>
+
+  <button style="position:fixed;bottom:16px;left:50%;transform:translateX(calc(-50% + 145px));width:56px;height:56px;border-radius:50%;background:var(--c-orange);color:#fff;border:0;font-size:24px;box-shadow:0 8px 20px rgba(255,107,26,0.4)">+</button>
+</body>
+</html>
