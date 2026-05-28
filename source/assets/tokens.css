@@ -1,0 +1,70 @@
+/* KPK design tokens — PRD §9, §10, §12 */
+:root {
+  /* Primary */
+  --c-navy:        #0a1e5c;
+  --c-brightblue:  #1e4fd6;
+  --c-orange:      #ff6b1a;
+  --c-bluepale:    #c7d7ff;
+  --c-bluebg:      #e8efff;
+  --c-orangepale:  #ffcea6;
+  --c-orangebg:    #fff2e8;
+
+  /* Neutrals */
+  --n-900: #0f172a;
+  --n-700: #334155;
+  --n-500: #64748b;
+  --n-300: #cbd5e1;
+  --n-200: #e2e8f0;
+  --n-100: #f1f5f9;
+  --n-50:  #f8fafc;
+  --n-0:   #ffffff;
+
+  /* Status */
+  --s-success: #15803d;
+  --s-success-bg: #dcfce7;
+  --s-warning: #b45309;
+  --s-warning-bg: #fef3c7;
+  --s-danger:  #b91c1c;
+  --s-danger-bg: #fee2e2;
+  --s-info:    #1e4fd6;
+  --s-info-bg: #e8efff;
+
+  /* Tiered (vehicle class, archive age) */
+  --t-1: #0a1e5c;
+  --t-2: #1e4fd6;
+  --t-3: #6b8aff;
+  --t-4: #c7d7ff;
+
+  /* Spacing */
+  --sp-1:4px;  --sp-2:8px;  --sp-3:12px; --sp-4:16px;
+  --sp-6:24px; --sp-8:32px; --sp-12:48px; --sp-16:64px;
+
+  /* Radius */
+  --r-sm:4px; --r-md:8px; --r-lg:12px; --r-full:9999px;
+
+  /* Elevation */
+  --e-sm: 0 1px 2px rgba(10,30,92,0.06);
+  --e-md: 0 4px 12px rgba(10,30,92,0.08);
+  --e-lg: 0 12px 32px rgba(10,30,92,0.12);
+
+  /* Type */
+  --f-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-12:12px; --fs-13:13px; --fs-14:14px; --fs-16:16px;
+  --fs-18:18px; --fs-22:22px; --fs-28:28px; --fs-36:36px;
+  --lh-tight:1.2; --lh-normal:1.5;
+
+  /* Layout */
+  --side-rail-w: 240px;
+  --side-rail-collapsed: 56px;
+  --topbar-h: 56px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: var(--f-sans); font-size: var(--fs-14); color: var(--n-900); background: var(--n-50); }
+a { color: var(--c-brightblue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; cursor: pointer; }
+table { font-variant-numeric: tabular-nums; border-collapse: collapse; width: 100%; }
+input, select, textarea { font-family: inherit; font-size: var(--fs-14); }
+img { max-width: 100%; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
