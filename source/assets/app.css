@@ -74,9 +74,10 @@
 .split .login-card form { display:flex; flex-direction:column; gap: var(--sp-4); margin-top: var(--sp-6); }
 .split .login-card .row { display:flex; justify-content:space-between; align-items:center; font-size: var(--fs-13); }
 .split .login-card .row label { display:flex; align-items:center; gap: var(--sp-2); color: var(--n-700); }
-.split .login-card .lang-toggle { position: absolute; top: var(--sp-6); right: var(--sp-6); font-size: var(--fs-13); color: var(--n-500); }
-.split .login-card .lang-toggle button { background:transparent; border:0; color: inherit; padding: 4px 8px; }
-.split .login-card .lang-toggle button.active { color: var(--c-navy); font-weight: 600; }
+.split .panel-right .lang-toggle { position: absolute; top: var(--sp-6); right: var(--sp-6); display:inline-flex; gap: 2px; padding: 4px; background: var(--n-0); border: 1px solid var(--n-200); border-radius: var(--r-full); font-size: var(--fs-12); box-shadow: var(--e-sm); }
+.split .panel-right .lang-toggle button { background:transparent; border:0; color: var(--n-500); padding: 4px 12px; border-radius: var(--r-full); font-weight: 500; cursor: pointer; transition: background .15s, color .15s; }
+.split .panel-right .lang-toggle button:hover { color: var(--c-navy); }
+.split .panel-right .lang-toggle button.active { background: var(--c-navy); color: var(--n-0); }
 
 /* OTP boxes (MFA) */
 .otp { display:flex; gap: var(--sp-2); justify-content:center; }
