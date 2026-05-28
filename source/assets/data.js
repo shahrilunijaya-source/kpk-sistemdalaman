@@ -1,4 +1,4 @@
-/* Sample data — PRD §15.5, §28. No real KPK staff. No em-dashes. */
+/* Sample data. PRD sec 15.5, 28. No real KPK staff. No em-dashes. */
 window.DATA = {
   vehicles: [
     { plate: 'WPK 4521 K', jenis: 'Sedan', model: 'Toyota Vios', kelas: 1, status: 'Tersedia', service: '2026-03-12' },
