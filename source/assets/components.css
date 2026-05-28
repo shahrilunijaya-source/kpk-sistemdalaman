@@ -1,0 +1,52 @@
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 0 var(--sp-4); height: 40px; border-radius: var(--r-md); font-size: var(--fs-14); font-weight: 500; border: 1px solid transparent; transition: background .15s, transform .05s; white-space: nowrap; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--c-orange); color: var(--n-0); }
+.btn-primary:hover { background: #e55a10; }
+.btn-secondary { background: var(--c-brightblue); color: var(--n-0); }
+.btn-secondary:hover { background: #1740b8; }
+.btn-ghost { background: transparent; color: var(--c-navy); border-color: var(--n-300); }
+.btn-ghost:hover { background: var(--n-100); }
+.btn-danger { background: var(--s-danger); color: var(--n-0); }
+.btn-danger:hover { background: #991616; }
+.btn-sm { height: 32px; font-size: var(--fs-13); padding: 0 var(--sp-3); }
+.btn-lg { height: 48px; font-size: var(--fs-16); padding: 0 var(--sp-6); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn .icon { width: 16px; height: 16px; flex: none; }
+
+/* Inputs */
+.field { display: flex; flex-direction: column; gap: var(--sp-1); }
+.field label { font-size: var(--fs-13); font-weight: 500; color: var(--n-700); }
+.field label .req { color: var(--s-danger); margin-left: 2px; }
+.field .help { font-size: var(--fs-12); color: var(--n-500); }
+.field .err { font-size: var(--fs-12); color: var(--s-danger); }
+.input, .select, .textarea {
+  width: 100%; height: 40px; padding: 0 var(--sp-3);
+  background: var(--n-0); color: var(--n-900);
+  border: 1px solid var(--n-300); border-radius: var(--r-md);
+  font-size: var(--fs-14);
+}
+.textarea { height: auto; min-height: 96px; padding: var(--sp-3); resize: vertical; }
+.input:focus, .select:focus, .textarea:focus { outline: 2px solid var(--c-brightblue); outline-offset: -1px; border-color: var(--c-brightblue); }
+.field.has-error .input, .field.has-error .select, .field.has-error .textarea { border-color: var(--s-danger); }
+.input-group { display: flex; gap: var(--sp-2); }
+.input-group .input { flex: 1; }
+
+/* Status chips — PRD §13.3 */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px var(--sp-3); height: 24px; border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 500; line-height: 1; }
+.chip-draf      { background: var(--n-100);      color: var(--n-700); }
+.chip-baharu    { background: var(--c-bluepale); color: var(--c-navy); }
+.chip-menunggu  { background: var(--c-orangepale); color: var(--s-warning); }
+.chip-diluluskan{ background: var(--s-success-bg); color: var(--s-success); }
+.chip-perjalanan{ background: var(--s-success-bg); color: var(--s-success); }
+.chip-selesai   { background: var(--c-bluebg);   color: var(--c-navy); }
+.chip-ditolak   { background: var(--s-danger-bg); color: var(--s-danger); }
+.chip-dibatalkan{ background: var(--s-danger-bg); color: var(--s-danger); }
+.chip .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Tier chip (vehicle class) */
+.tier { display:inline-block; padding: 2px var(--sp-2); border-radius: var(--r-sm); font-size: var(--fs-12); color: var(--n-0); }
+.tier-1 { background: var(--t-1); }
+.tier-2 { background: var(--t-2); }
+.tier-3 { background: var(--t-3); }
+.tier-4 { background: var(--t-4); color: var(--c-navy); }
